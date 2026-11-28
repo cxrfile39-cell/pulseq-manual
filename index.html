@@ -117,7 +117,12 @@ th{font-weight:700;border-bottom:2px solid var(--ink)}
 .gi dd{margin:4px 0 0}
 footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
 @media(max-width:900px){.lab{grid-template-columns:minmax(0,1fr)}.lab .side{order:2}.two,.cols,.seqv{grid-template-columns:minmax(0,1fr)}.explain{position:static}}
-@media(max-width:600px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:8px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute);font-size:12px}.fig{min-height:300px}}
+@media(max-width:600px){
+  .stack thead{display:none}
+  .stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
+  .stack td{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:8px;border:0;padding:3px 0}
+  .stack td::before{content:attr(data-l);color:var(--mute);font-size:12px}
+}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
 </head>
@@ -892,6 +897,15 @@ async function checkUpd(force){
 }
 $('#updbtn').addEventListener('click',()=>checkUpd(true));
 checkUpd(false);
+// 自動為所有 .stack 表格的 td 補上 data-l 屬性（對應 thead 的 th 文字）
+document.querySelectorAll('table.stack').forEach(tbl => {
+  const headers = [...tbl.querySelectorAll('thead th')].map(th => th.textContent.trim());
+  const applyLabels = () => tbl.querySelectorAll('tbody tr').forEach(tr => {
+    [...tr.children].forEach((td, i) => { if (headers[i]) td.setAttribute('data-l', headers[i]); });
+  });
+  applyLabels();
+  new MutationObserver(applyLabels).observe(tbl.tBodies[0], { childList: true });
+});
 }
 </script>
 </body>
