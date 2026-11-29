@@ -397,7 +397,7 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
 </div></section>
 </main>
 <div id="pop" class="pop" role="dialog" aria-label="名詞定義" hidden></div>
-<footer class="band"><div class="wrap">製作者：JH CHIU x Claude.ai opus 5.5。版本資訊以 2026 年 11 月為準。系統限制數值為 Siemens 機型的典型值，請向你的機器管理者確認實際規格。</div></footer>
+<footer class="band"><div class="wrap">製作者：JH CHIU x Claude.ai opus 5.5。<span id="views" hidden>本頁瀏覽人次 <b id="viewCount">…</b>。</span>版本資訊以 2026 年 11 月為準。系統限制數值為 Siemens 機型的典型值，請向你的機器管理者確認實際規格。</div></footer>
 
 <script>
 {
@@ -924,6 +924,17 @@ document.querySelectorAll('table.stack').forEach(tbl => {
   new MutationObserver(applyLabels).observe(tbl.tBodies[0], { childList: true });
 });
 }
+</script>
+<!-- 瀏覽人次：GoatCounter（cxrfile2.goatcounter.com） -->
+<script data-goatcounter="https://cxrfile2.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+// 顯示本頁累計人次（需在 GoatCounter 設定開啟「Allow adding visitor counts on your website」）；失敗時自動隱藏
+(function(){
+  fetch("https://cxrfile2.goatcounter.com/counter/" + encodeURIComponent(location.pathname) + ".json")
+    .then(function(r){ return r.ok ? r.json() : Promise.reject(); })
+    .then(function(d){ if (d && d.count != null){ document.getElementById("viewCount").textContent = String(d.count).trim(); document.getElementById("views").hidden = false; } })
+    .catch(function(){});
+})();
 </script>
 </body>
 </html>
