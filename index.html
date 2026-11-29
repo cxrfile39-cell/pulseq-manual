@@ -127,6 +127,9 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
   table.stack thead{display:none}
   table.stack tr{padding-block:10px;border-bottom:1px solid var(--line)}
   table.stack td{border:0;padding:4px 0}
+  table.stack td:first-child{font-weight:700;font-size:16px;padding-bottom:6px}
+  table.stack td:first-child::before{display:none}
+  table.stack td code{overflow-wrap:anywhere}
   table.stack td::before{
     content:attr(data-l);
     display:block;
