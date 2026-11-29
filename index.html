@@ -408,12 +408,12 @@ const GAM=42.576e6,R=10e-6,RFDEAD=100e-6,RING=20e-6,ADCDEAD=10e-6;
 const ceilR=t=>Math.ceil(t/R-1e-6)*R;
 const ms=t=>(t*1e3).toFixed(2);
 
-const FIELDS=[['fov','FOV','mm'],['nx','Nx 讀出點數',''],['ny','Ny 相位編碼數',''],['thk','切片厚度','mm'],['fa','翻轉角','°'],['te','TE','ms'],['tr','TR','ms'],['ro','讀出時間','ms'],['rfdur','RF 長度','ms'],['tbw','時間頻寬積',''],['pre','預置梯度時間','ms'],['gmax','MaxGrad','mT/m'],['smax','MaxSlew','T/m/s']];
+const FIELDS=[['fov','FOV','mm','dk'],['nx','Nx 讀出點數','','matrix'],['ny','Ny 相位編碼數','','matrix'],['thk','切片厚度','mm','slice'],['fa','翻轉角','°','rf'],['te','TE','ms','tetr'],['tr','TR','ms','tetr'],['ro','讀出時間','ms','adc'],['rfdur','RF 長度','ms','rf'],['tbw','時間頻寬積','','tbw'],['pre','預置梯度時間','ms','preph'],['gmax','MaxGrad','mT/m','grad'],['smax','MaxSlew','T/m/s','slew']];
 const PRE={std:{fov:256,nx:128,ny:128,thk:3,fa:10,te:5,tr:12,ro:3.2,rfdur:3,tbw:4,pre:1,gmax:28,smax:150},hi:{fov:256,nx:256,ny:256,thk:3,fa:10,te:6,tr:15,ro:5.12,rfdur:3,tbw:4,pre:1.2,gmax:28,smax:150},fast:{fov:220,nx:96,ny:96,thk:5,fa:15,te:3,tr:6,ro:1.92,rfdur:1,tbw:2.7,pre:0.6,gmax:40,smax:180}};
 let P=Object.assign({},PRE.std,store.get('pq-lab',{}));
 let line=40,timer=null,RES=null,genLang='m';
 
-$('#form').innerHTML=FIELDS.map(([k,l,u])=>`<div class="row"><label for="f-${k}">${l} <small>${u}</small></label><input id="f-${k}" name="${k}" type="number" step="any" inputmode="decimal"></div>`).join('');
+$('#form').innerHTML=FIELDS.map(([k,l,u,g])=>`<div class="row"><label for="f-${k}"><button type="button" class="term" data-g="${g}">${l}</button> <small>${u}</small></label><input id="f-${k}" name="${k}" type="number" step="any" inputmode="decimal"></div>`).join('');
 const fill=()=>{for(const [k] of FIELDS)$('#f-'+k).value=P[k]};
 
 function calc(p){
@@ -823,7 +823,32 @@ const S={
  mapvbvd:['mapVBVD GitHub','https://github.com/pehses/mapVBVD'],
  twix:['twixtools GitHub','https://github.com/pehses/twixtools'],
  wse:['Wikipedia: Spin echo','https://en.wikipedia.org/wiki/Spin_echo'],
- wepi:['Wikipedia: Echo-planar imaging','https://en.wikipedia.org/wiki/Echo-planar_imaging']
+ wepi:['Wikipedia: Echo-planar imaging','https://en.wikipedia.org/wiki/Echo-planar_imaging'],
+ wmri:['Wikipedia: Magnetic resonance imaging','https://en.wikipedia.org/wiki/Magnetic_resonance_imaging'],
+ whz:['Wikipedia: Hertz','https://en.wikipedia.org/wiki/Hertz'],
+ wtesla:['Wikipedia: Tesla (unit)','https://en.wikipedia.org/wiki/Tesla_(unit)'],
+ ute1:['Chang et al., UTE 序列回顧（PMC）','https://pmc.ncbi.nlm.nih.gov/articles/PMC4297256'],
+ ute2:['Afsahi et al., UTE MRI Techniques（PMC）','https://pmc.ncbi.nlm.nih.gov/articles/PMC9106865'],
+ ism24:['ISMRM 2024 #4680：GE 上的 Pulseq 直譯器','https://archive.ismrm.org/2024/4680.html'],
+ idea:['Siemens Healthineers Academy：IDEA 序列程式課程','https://academy.siemens-healthineers.com/en-us/idea-sequence-programming-classroom-course'],
+ epic:['GE HealthCare：EPIC 與 Orchestra SDK','https://signapulse.gehealthcare.com/autumn-2022/ge-healthcare-mr-imaging-sdks'],
+ gehc:['GE HealthCare 官網','https://www.gehealthcare.com/'],
+ ocra:['OCRA 官方說明（openmri）','https://openmri.github.io/ocra'],
+ marcos:['Negnevitsky et al., MaRCoS（arXiv）','https://arxiv.org/abs/2208.01616'],
+ bart:['BART 官網','https://mrirecon.github.io/bart/'],
+ sigpy:['Lustig 實驗室軟體頁（含 SigPy）','https://people.eecs.berkeley.edu/~mlustig/Software.html'],
+ mirt:['MIRT（University of Michigan）','https://web.eecs.umich.edu/~fessler/code/index.html'],
+ mitl:['Open Source Initiative: MIT License','https://opensource.org/license/mit'],
+ mrmj:['Magnetic Resonance in Medicine（Wiley）','https://onlinelibrary.wiley.com/journal/15222594'],
+ ismrm:['ISMRM 官網','https://www.ismrm.org/'],
+ pypi:['PyPI 官網','https://pypi.org/'],
+ pipdoc:['pip 使用說明','https://pip.pypa.io/en/stable/getting-started/'],
+ gnu:['GNU 計畫官網','https://www.gnu.org/'],
+ octave:['GNU Octave 官網','https://octave.org/'],
+ matlab:['MathWorks：MATLAB','https://www.mathworks.com/products/matlab.html'],
+ wpath:['Wikipedia: PATH (variable)','https://en.wikipedia.org/wiki/PATH_(variable)'],
+ wzip:['Wikipedia: ZIP (file format)','https://en.wikipedia.org/wiki/ZIP_(file_format)'],
+ ghdoc:['GitHub Docs：入門','https://docs.github.com/en/get-started']
 };
 const GL=[
  ['pulseq','Pulseq',['Pulseq'],'開源、跨廠商的 MR 脈衝序列框架。用 MATLAB/Octave 或 Python 描述序列，存成 .seq 檔，再由各廠商的直譯器在掃描儀上執行。',['layton','site']],
@@ -832,14 +857,14 @@ const GL=[
  ['pyp','PyPulseq',['PyPulseq'],'Pulseq 的 Python 版本，函式名稱改用蛇形命名（如 make_trapezoid），輸出相同格式的 .seq 檔。',['pyp','pypdoc']],
  ['psd','脈衝序列與時序圖',['脈衝序列','時序圖'],'脈衝序列是一組依時間安排的 RF 脈衝、梯度與取樣動作；時序圖把它們畫在共同時間軸上，一軸一列。',['hornak','ucla']],
  ['rf','RF 脈衝與翻轉角',['RF','翻轉角','硬脈衝'],'RF（射頻）脈衝在 Larmor 頻率附近發射，把磁化向量轉離 z 軸；轉動的角度稱為翻轉角。沒有形狀調變的矩形脈衝稱為硬脈衝。',['hornak','mqslice']],
- ['grad','梯度（Gx、Gy、Gz）',['梯度'],'疊加在主磁場上、隨位置線性變化的磁場。它讓不同位置的自旋以不同頻率進動，是選層、相位編碼與頻率編碼的基礎。',['wphys','ucla']],
+ ['grad','梯度（Gx、Gy、Gz）',['梯度','GX','GY','GZ','MaxGrad','makeExtendedTrapezoid'],'疊加在主磁場上、隨位置線性變化的磁場。它讓不同位置的自旋以不同頻率進動，是選層、相位編碼與頻率編碼的基礎。MaxGrad 是可用的最大梯度強度；makeExtendedTrapezoid 可做頭尾值不為零的梯度。',['wphys','ucla']],
  ['slew','轉換率（slew rate）',['轉換率','slew','MaxSlew'],'梯度強度變化的速度（dG/dt），單位 T/m/s。越大梯度切換越快，但也越容易引起周邊神經刺激。',['chronik','mqpns']],
  ['gamma','旋磁比 γ',['旋磁比','γ'],'原子核進動頻率與磁場強度的比例常數；氫為 42.576 MHz/T。Pulseq 內部把梯度與 RF 都乘上 γ，改用 Hz 為單位。',['wgamma']],
  ['kspace','k-space',['k-space'],'存放 MR 原始資料的空間頻率座標系。梯度對時間的積分決定目前在 k-space 的位置；資料填滿後做反傅立葉轉換即得影像。',['mqk','wk']],
  ['dk','Δk 與 FOV',['Δk','FOV'],'Δk 是 k-space 相鄰取樣點的間距，視野（FOV）= 1/Δk；k-space 的最大範圍決定空間解析度。',['mqgrid']],
  ['tetr','TE 與 TR',['TE','TR'],'TE（回波時間）：從激發脈衝中心到回波中心的時間。TR（重複時間）：相鄰兩次激發之間的時間。',['hornak']],
  ['fid','FID（自由感應衰減）',['FID','自由感應衰減'],'激發後橫向磁化進動所產生、隨 T2* 衰減的訊號，是最基本的 MR 訊號。',['mqfid','hornak']],
- ['gre','GRE / FLASH',['GRE','FLASH','梯度回波'],'梯度回波序列：不用 180° 重聚相脈衝，而是用正負梯度讓訊號重新聚相形成回波。FLASH 是加入破壞（spoiling）的低翻轉角 GRE。',['wgre','mqgre']],
+ ['gre','GRE / FLASH',['GRE','FLASH','梯度回波','writeGradientEcho'],'梯度回波序列：不用 180° 重聚相脈衝，而是用正負梯度讓訊號重新聚相形成回波。FLASH 是加入破壞（spoiling）的低翻轉角 GRE。writeGradientEcho.m 是 Pulseq 官方的 GRE 範例。',['wgre','mqgre']],
  ['slice','選層與 sinc 脈衝',['選層','sinc'],'RF 脈衝與選層梯度同時作用時，只有頻率落在脈衝頻寬內的那一層會被激發；sinc 形狀的脈衝可得到接近矩形的切片輪廓。',['mqslice','ucla']],
  ['tbw','時間頻寬積（TBW）',['時間頻寬積','timeBwProduct','TBW'],'RF 脈衝長度 × 頻寬，決定脈衝形狀與切片輪廓銳利度。TBW 相同的脈衝形狀相同；固定長度時 TBW 越大頻寬越寬。',['pauly']],
  ['enc','相位編碼與頻率編碼（讀出）',['相位編碼','讀出'],'相位編碼在讀出前施加不同面積的梯度，讓每個 TR 取到 k-space 的不同一行；頻率編碼（讀出）在取樣時施加固定梯度，把位置轉成頻率。',['ucla']],
@@ -847,10 +872,10 @@ const GL=[
  ['spoil','Spoiler 與 RF spoiling',['spoiler','RF spoiling','spoiling'],'在 TR 結尾消除殘留橫向磁化的方法：梯度 spoiler 用額外梯度打散相位；RF spoiling 讓每個 TR 的 RF 相位以二次方式遞增（常用 117°）。',['mqspoil','rad229']],
  ['preph','預置、重聚相與回繞梯度',['預置','重聚相','回繞','prephaser','rephaser'],'在主要梯度前後加的反向梯度，用來把 k-space 位置移到起點（預置）、抵消選層造成的相位（重聚相），或把相位編碼歸零（回繞）。',['ucla']],
  ['dead','死時間與 ringdown',['死時間','dead time','ringdown','rfDeadTime','rfRingdownTime','adcDeadTime'],'硬體在 RF 或 ADC 事件前後需要的空白時間，例如 RF 放大器開關、線圈餘響。Pulseq 在計算區塊長度時會把它們算進去。',['times']],
- ['raster','時間柵格（raster）',['柵格','raster'],'硬體能設定的最小時間單位。梯度通常 10 µs、RF 1 µs、ADC 100 ns；所有事件時間都必須是柵格的整數倍。',['times','spec']],
+ ['raster','時間柵格（raster）',['柵格','raster','gradRasterTime'],'硬體能設定的最小時間單位。梯度通常 10 µs、RF 1 µs、ADC 100 ns；所有事件時間都必須是柵格的整數倍。',['times','spec']],
  ['block','區塊與事件（block / event）',['區塊','事件','addBlock'],'事件是單一的 RF、梯度、ADC、延遲或標籤；區塊是同時開始的一組事件。序列就是一串依序執行的區塊。',['spec','layton']],
- ['label','標籤（label）',['標籤','LIN','SLC'],'寫入原始資料計數器的資訊（如 LIN 相位編碼、SLC 層），讓重建程式知道每筆資料屬於哪裡；不佔時間。',['spec']],
- ['pns','PNS（周邊神經刺激）',['PNS','周邊神經刺激'],'快速變化的梯度磁場在體內感應電場，可能刺激周邊神經，造成刺痛或肌肉抽動。與梯度變化幅度及時間有關，不只取決於 slew rate。',['mqpns','chronik']],
+ ['label','標籤（label）與 LIN、PAR、SLC、ECO、AVG、REP',['標籤','LIN','PAR','SLC','ECO','AVG','REP'],'寫入原始資料計數器的資訊，讓重建程式知道每筆資料屬於哪裡；不佔時間。常用計數器：LIN（line，相位編碼線）、PAR（partition，3D 的第二相位編碼）、SLC（slice，層）、ECO（echo，回波）、AVG（average，平均）、REP（repetition，重複）。',['spec']],
+ ['pns','PNS（周邊神經刺激）',['PNS','周邊神經刺激','calcPNS'],'快速變化的梯度磁場在體內感應電場，可能刺激周邊神經，造成刺痛或肌肉抽動。與梯度變化幅度及時間有關，不只取決於 slew rate。Pulseq 的 calcPNS 可依廠商硬體檔估計。',['mqpns','chronik']],
  ['sar','SAR（比吸收率）',['SAR'],'人體組織吸收 RF 能量的速率（W/kg）。與翻轉角平方、主磁場強度平方成正比；高翻轉角、短 TR、多個重聚相脈衝會提高 SAR。',['mqsar','rpsar']],
  ['irb','IRB（人體試驗委員會）',['IRB'],'審查涉及人類受試者研究的倫理委員會；用新序列掃描人體前需取得核准。',['wirb']],
  ['phantom','假體（phantom）',['假體'],'模擬人體組織特性的測試物，用於在掃描真人前驗證序列與影像品質。',['wphantom']],
@@ -859,7 +884,23 @@ const GL=[
  ['nufft','非笛卡兒軌跡與 NUFFT',['非笛卡兒','NUFFT','螺旋','放射狀'],'螺旋、放射狀等軌跡的取樣點不在規則網格上，需用非均勻傅立葉轉換（NUFFT）或先網格化再重建。',['wnufft','mqgrid']],
  ['toppe','TOPPE',['TOPPE'],'GE 掃描儀上的序列檔案格式與直譯器，可用來在 GE 上執行 Pulseq 序列。',['toppe']],
  ['twix','TWIX、mapVBVD、twixtools',['TWIX','mapVBVD','twixtools'],'TWIX 是 Siemens 原始資料格式（.dat）；mapVBVD（MATLAB）與 twixtools（Python）是讀取它的開源工具。',['mapvbvd','twix']],
- ['se','SE、TSE、EPI',['TSE','EPI','Spin Echo'],'SE（自旋回波）用 180° 脈衝重聚相；TSE 在一個 TR 內取多個自旋回波；EPI 在一次激發後快速來回讀出多行 k-space。',['wse','wepi']]
+ ['mri','MRI / MR（磁振造影）',['MRI','MR'],'MRI 是 Magnetic Resonance Imaging（磁振造影）；MR 是 Magnetic Resonance（磁共振），常用來泛指相關技術，例如 MR 物理、MR 訊號。',['wmri','wphys']],
+ ['matrix','Nx、Ny（矩陣大小）',['Nx','Ny'],'Nx 是讀出方向的取樣點數，Ny 是相位編碼的行數；兩者決定影像矩陣大小。平面解析度 = FOV ÷ Nx（或 Ny）。',['mqgrid']],
+ ['units','單位：Hz、MHz、mT/m、T/m/s',['MHz','mT/m','T/m/s','Hz/m'],'Hz（赫茲）是每秒週期數，MHz = 10⁶ Hz。mT/m 是梯度強度（每公尺變化多少毫特斯拉），T/m/s 是轉換率。Pulseq 內部把梯度乘上 γ，改用 Hz/m。',['whz','wtesla','wgamma']],
+ ['ute','UTE（超短回波時間）',['UTE'],'Ultrashort Echo Time：回波時間極短的一類序列，用來在訊號衰減前取得短 T2 組織（如皮質骨、肌腱）的訊號。',['ute1','ute2']],
+ ['vendor','IDEA 與 EPIC',['IDEA','EPIC'],'廠商自己的序列開發環境：IDEA 屬於 Siemens，EPIC（Environment for Pulse Programming in C）屬於 GE HealthCare。Pulseq 的直譯器就是用它們寫成的，讓你不必直接寫這些程式。',['ism24','idea','epic']],
+ ['ge','GE（GE HealthCare）',['GE'],'MRI 掃描儀廠牌之一（GE HealthCare）。在 GE 上執行 Pulseq 序列可透過 TOPPE 或專用直譯器。',['gehc','toppe']],
+ ['ocra','OCRA、FLOCRA',['OCRA','FLOCRA'],'OCRA（Open-source Console for Real-time Acquisition）是低成本、開源的 MRI 控制台，可執行 Pulseq 序列，常用於教學與低場研究。FLOCRA 是其後繼系統 MaRCoS 所用的 FPGA 韌體。',['ocra','marcos']],
+ ['recon','BART、SigPy、MIRT',['BART','SigPy','MIRT'],'三套開源影像重建工具：BART（Berkeley Advanced Reconstruction Toolbox，命令列與函式庫）、SigPy（Python 訊號處理套件，含 NUFFT）、MIRT（Michigan Image Reconstruction Toolbox，MATLAB）。',['bart','sigpy','mirt']],
+ ['mit','MIT 授權',['MIT'],'一種寬鬆的開源授權：可自由使用、修改、散布（含商用），只需保留版權與授權聲明。Pulseq 採用此授權。',['mitl']],
+ ['mrm','MRM 期刊',['MRM'],'Magnetic Resonance in Medicine，ISMRM 出版的 MR 領域主要期刊；Pulseq 原始論文發表於此。',['mrmj','layton']],
+ ['ismrm','ISMRM',['ISMRM'],'International Society for Magnetic Resonance in Medicine，國際磁共振醫學學會，每年舉辦年會並出版 MRM 期刊。',['ismrm']],
+ ['pypi','PyPI 與 pip',['PyPI','pip'],'PyPI（Python Package Index）是 Python 套件的官方倉庫；pip 是從 PyPI 下載安裝套件的工具，例如 pip install pypulseq。',['pypi','pipdoc']],
+ ['matlab','MATLAB 與 GNU Octave',['MATLAB','Octave','GNU','MathWorks'],'MATLAB 是 MathWorks 公司的商用數值計算軟體；GNU Octave 是語法相容的免費開源軟體（GNU 是自由軟體計畫）。',['matlab','octave','gnu']],
+ ['path','PATH 環境變數',['PATH'],'作業系統用來尋找可執行程式的資料夾清單。Windows 安裝 Python 時勾選加入 PATH，才能在命令列直接輸入 python。',['wpath']],
+ ['zip','ZIP 壓縮檔',['ZIP'],'常見的壓縮檔格式；從 GitHub 下載原始碼時可選 Download ZIP，解壓縮即可使用。',['wzip']],
+ ['github','GitHub',['GitHub'],'程式碼託管平台，Pulseq、PyPulseq 等開源專案都放在這裡，也可用 GitHub Pages 發布網頁。',['ghdoc']],
+ ['se','SE、TSE、EPI',['SE','TSE','EPI','Spin Echo'],'SE（自旋回波）用 180° 脈衝重聚相；TSE 在一個 TR 內取多個自旋回波；EPI 在一次激發後快速來回讀出多行 k-space。',['wse','wepi']]
 ];
 const GI={};GL.forEach(g=>GI[g[0]]=g);
 const refHTML=ids=>ids.map(k=>`<a href="${S[k][1]}">${esc(S[k][0])}</a>`).join('；');
