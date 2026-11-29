@@ -2,6 +2,7 @@
 <html lang="zh-Hant-TW">
 <head>
 <meta charset="utf-8">
+<link rel="canonical" href="https://cxrfile39-cell.github.io/pulseq-manual/">
 <meta name="author" content="JH CHIU x Claude.ai opus 5.5">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pulseq 互動手冊</title>
@@ -397,7 +398,7 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
 </div></section>
 </main>
 <div id="pop" class="pop" role="dialog" aria-label="名詞定義" hidden></div>
-<footer class="band"><div class="wrap">製作者：JH CHIU x Claude.ai opus 5.5。<span id="views" hidden>本頁瀏覽人次 <b id="viewCount">…</b>。</span>版本資訊以 2026 年 11 月為準。系統限制數值為 Siemens 機型的典型值，請向你的機器管理者確認實際規格。</div></footer>
+<footer class="band"><div class="wrap">製作者：JH CHIU x Claude.ai opus 5.5。<span id="views" hidden><span id="viewLabel">本頁瀏覽人次</span> <b id="viewCount">…</b>。</span>版本資訊以 2026 年 11 月為準。系統限制數值為 Siemens 機型的典型值，請向你的機器管理者確認實際規格。</div></footer>
 
 <script>
 {
@@ -969,11 +970,15 @@ document.querySelectorAll('table.stack').forEach(tbl => {
 <!-- 瀏覽人次：GoatCounter（cxrfile2.goatcounter.com） -->
 <script data-goatcounter="https://cxrfile2.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script>
-// 顯示本頁累計人次（需在 GoatCounter 設定開啟「Allow adding visitor counts on your website」）；失敗時自動隱藏
+// 顯示瀏覽人次：先取本頁（/pulseq-manual/）；本頁尚無紀錄時等 12 秒再試一次；仍取不到就改顯示全站累計；都失敗則隱藏
 (function(){
-  fetch("https://cxrfile2.goatcounter.com/counter/" + encodeURIComponent(location.pathname) + ".json")
-    .then(function(r){ return r.ok ? r.json() : Promise.reject(); })
-    .then(function(d){ if (d && d.count != null){ document.getElementById("viewCount").textContent = String(d.count).trim(); document.getElementById("views").hidden = false; } })
+  var GC = "https://cxrfile2.goatcounter.com/counter/";
+  var get = function(path){ return fetch(GC + encodeURIComponent(path) + ".json").then(function(r){ return r.ok ? r.json() : Promise.reject(r.status); }).then(function(d){ if (d && d.count != null) return String(d.count).trim(); return Promise.reject(); }); };
+  var show = function(label, n){ document.getElementById("viewLabel").textContent = label; document.getElementById("viewCount").textContent = n; document.getElementById("views").hidden = false; };
+  var page = "/pulseq-manual/";
+  get(page).then(function(n){ show("本頁瀏覽人次", n); })
+    .catch(function(){ return new Promise(function(res){ setTimeout(res, 12000); }).then(function(){ return get(page); }).then(function(n){ show("本頁瀏覽人次", n); }); })
+    .catch(function(){ return get("TOTAL").then(function(n){ show("全站瀏覽人次", n); }); })
     .catch(function(){});
 })();
 </script>
