@@ -34,6 +34,8 @@ code{overflow-wrap:anywhere}
 .wrap{max-width:1240px;margin:0 auto}
 header.band{background:var(--head);color:#fff;padding-bottom:24px}
 header p{color:#d5e3f2;font-size:17px}
+.vbadge{display:inline-flex;gap:6px;align-items:baseline;margin:6px 12px 0 0;padding:3px 12px;border-radius:99px;background:#fff;color:var(--head);font-size:14px;font-weight:500;white-space:nowrap}
+.vbadge b{font:700 16px "JetBrains Mono",monospace}
 header .by{color:#fff;font-weight:500;font-size:15px;margin-top:-4px}
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:6px max(5vw,16px)}
@@ -148,7 +150,7 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
 <header class="band">
  <div class="wrap">
   <h1>Pulseq 互動手冊</h1>
-  <p class="by">製作者：JH CHIU x Claude.ai opus 5.5</p>
+  <p class="by"><span style="margin-right:12px">製作者：JH CHIU x Claude.ai opus 5.5</span><span class="vbadge" id="viewsTop" hidden><span id="viewLabelTop">瀏覽人次</span> <b id="viewCountTop">…</b></span></p>
   <p>從一個可以動手調的 2D GRE 序列開始：改參數，看時序圖、k-space 與程式碼一起變。下方再依章節學完安裝、核心概念、驗證、上機與重建。</p>
  </div>
 </header>
@@ -975,7 +977,7 @@ document.querySelectorAll('table.stack').forEach(tbl => {
   var GC = "https://cxrfile2.goatcounter.com/counter/";
   var get = function(path){ return fetch(GC + encodeURIComponent(path) + ".json").then(function(r){ return r.ok ? r.json() : Promise.reject(r.status); }).then(function(d){ if (d && d.count != null) return String(d.count).trim(); return Promise.reject(); }); };
   var shownPage = false;
-  var show = function(label, n){ document.getElementById("viewLabel").textContent = label; document.getElementById("viewCount").textContent = n; document.getElementById("views").hidden = false; };
+  var show = function(label, n){ document.getElementById("viewLabel").textContent = label; document.getElementById("viewCount").textContent = n; document.getElementById("views").hidden = false; document.getElementById("viewLabelTop").textContent = label; document.getElementById("viewCountTop").textContent = n; document.getElementById("viewsTop").hidden = false; };
   var page = "/pulseq-manual/";
   get(page).then(function(n){ shownPage = true; show("本頁瀏覽人次", n); }).catch(function(){});
   get("TOTAL").then(function(n){ if (!shownPage) show("全站瀏覽人次", n); }).catch(function(){});
