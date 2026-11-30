@@ -968,18 +968,18 @@ document.querySelectorAll('table.stack').forEach(tbl => {
 }
 </script>
 <!-- 瀏覽人次：GoatCounter（cxrfile2.goatcounter.com） -->
-<script data-goatcounter="https://cxrfile2.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://cxrfile2.goatcounter.com/count" data-goatcounter-settings='{"allow_frame":true}' async src="https://gc.zgo.at/count.js"></script>
 <script>
-// 顯示瀏覽人次：先取本頁（/pulseq-manual/）；本頁尚無紀錄時等 12 秒再試一次；仍取不到就改顯示全站累計；都失敗則隱藏
+// 瀏覽人次：立刻同時查「本頁」與「全站」，本頁有紀錄就顯示本頁，否則先顯示全站；12 秒後再查一次本頁（新頁面第一次造訪時紀錄較晚出現）
 (function(){
   var GC = "https://cxrfile2.goatcounter.com/counter/";
   var get = function(path){ return fetch(GC + encodeURIComponent(path) + ".json").then(function(r){ return r.ok ? r.json() : Promise.reject(r.status); }).then(function(d){ if (d && d.count != null) return String(d.count).trim(); return Promise.reject(); }); };
+  var shownPage = false;
   var show = function(label, n){ document.getElementById("viewLabel").textContent = label; document.getElementById("viewCount").textContent = n; document.getElementById("views").hidden = false; };
   var page = "/pulseq-manual/";
-  get(page).then(function(n){ show("本頁瀏覽人次", n); })
-    .catch(function(){ return new Promise(function(res){ setTimeout(res, 12000); }).then(function(){ return get(page); }).then(function(n){ show("本頁瀏覽人次", n); }); })
-    .catch(function(){ return get("TOTAL").then(function(n){ show("全站瀏覽人次", n); }); })
-    .catch(function(){});
+  get(page).then(function(n){ shownPage = true; show("本頁瀏覽人次", n); }).catch(function(){});
+  get("TOTAL").then(function(n){ if (!shownPage) show("全站瀏覽人次", n); }).catch(function(){});
+  setTimeout(function(){ if (!shownPage) get(page).then(function(n){ shownPage = true; show("本頁瀏覽人次", n); }).catch(function(){}); }, 12000);
 })();
 </script>
 </body>
