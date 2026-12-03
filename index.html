@@ -119,6 +119,36 @@ th{font-weight:700;border-bottom:2px solid var(--ink)}
 .gi dt{font-weight:700}
 .gi dd{margin:4px 0 0}
 footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+
+/* art direction: header as a lit scanner room; sections divided by an RF pulse */
+header.band{background:linear-gradient(160deg,#0d4478 0%,#0b3a66 45%,#06223f 100%);position:relative;overflow:hidden}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(16px,4vw,48px);align-items:center}
+.hero-art{width:100%;height:auto;max-height:380px;display:block}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.hero-cta a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:99px;background:#ff8fa3;color:#2a0b14;font-weight:700;text-decoration:none}
+.hero-cta a.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55)}
+.hero-cta a:hover{filter:brightness(1.08)}
+.hwave .w2,.hwave .w3{stroke-dasharray:900;stroke-dashoffset:900;animation:hdraw 2.4s ease-out .2s forwards}
+.hwave .w3{animation-delay:.9s}
+@keyframes hdraw{to{stroke-dashoffset:0}}
+.lesson{border-top:0;position:relative}
+.lesson::before{content:"";position:absolute;top:0;left:max(5vw,16px);right:max(5vw,16px);height:1px;background:linear-gradient(90deg,transparent,var(--line) 12%,var(--line) 88%,transparent)}
+.lesson::after{content:"";position:absolute;top:-17px;left:50%;width:132px;margin-left:-66px;height:34px;background:var(--red);opacity:.55;-webkit-mask:var(--sinc) center/contain no-repeat;mask:var(--sinc) center/contain no-repeat}
+:root{--sinc:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 132 34'%3E%3Cpath d='M0 17H22C30 17 32 22 36 22S42 12 46 12 52 24 56 24 60 3 66 3 72 24 76 24 82 12 86 12 92 22 96 22 102 17 110 17H132' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.lesson:nth-of-type(even){background:color-mix(in srgb,var(--blue) 3.5%,var(--bg))}
+h2.hasico{display:flex;align-items:center;gap:14px}
+.ico{flex:none;display:inline-grid;place-items:center;width:46px;height:46px;border-radius:14px;background:color-mix(in srgb,var(--blue) 12%,var(--bg));color:var(--blue);box-shadow:inset 0 -2px 0 color-mix(in srgb,var(--blue) 22%,transparent)}
+.ico svg{width:26px;height:26px}
+#seqfig{border:1px solid var(--line);border-radius:12px;background-color:var(--bg);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:32px 32px;background-position:-1px -1px}
+#seqfig svg text{stroke:var(--bg)}
+.ctrl{box-shadow:0 1px 0 var(--line)}
+footer.band{background:#06223f;color:#cfe0f1;border:0}
+footer .wrap{display:flex;gap:14px;align-items:flex-start}
+footer a{color:#8fd3ff}
+footer .flogo{flex:none;width:40px;height:40px}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.hero-art{max-height:240px;margin-top:4px}}
+@media(max-width:600px){.hero-art{max-height:190px}.hero-cta{margin-top:12px}}
+@media(prefers-reduced-motion:reduce){.hwave .w2,.hwave .w3{animation:none;stroke-dashoffset:0}}
 @media(max-width:900px){.lab{grid-template-columns:minmax(0,1fr)}.lab .side{order:2}.two,.cols,.seqv{grid-template-columns:minmax(0,1fr)}.explain{position:static}}
 @media(max-width:600px){
   .figs{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -148,10 +178,47 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
 </head>
 <body>
 <header class="band">
- <div class="wrap">
+ <div class="wrap hero">
+  <div class="hero-text">
   <h1>Pulseq 互動手冊</h1>
   <p class="by"><span style="margin-right:12px">製作者：JH CHIU x Claude.ai opus 5.5</span><span class="vbadge" id="viewsTop" hidden><span id="viewLabelTop">瀏覽人次</span> <b id="viewCountTop">…</b></span></p>
   <p>從一個可以動手調的 2D GRE 序列開始：改參數，看時序圖、k-space 與程式碼一起變。下方再依章節學完安裝、核心概念、驗證、上機與重建。</p>
+  <p class="hero-cta"><a href="#lab">開始玩 GRE 實驗室</a><a href="#intro" class="ghost">從第一章讀起</a></p>
+  </div>
+  <svg class="hero-art" viewBox="0 0 560 380" role="img" aria-label="MRI 掃描儀與脈衝序列波形插圖">
+   <defs>
+    <radialGradient id="hglow" cx="50%" cy="42%" r="60%"><stop offset="0" stop-color="#2f78b8" stop-opacity=".55"/><stop offset="1" stop-color="#0b3a66" stop-opacity="0"/></radialGradient>
+    <linearGradient id="hshell" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f8fc"/><stop offset="1" stop-color="#b8cce0"/></linearGradient>
+    <linearGradient id="hside" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9fb7cf"/><stop offset="1" stop-color="#d9e5f1"/></linearGradient>
+    <radialGradient id="hbore" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#123f6b"/><stop offset="1" stop-color="#041a31"/></radialGradient>
+    <linearGradient id="htable" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8eff7"/><stop offset="1" stop-color="#a9bfd6"/></linearGradient>
+    <clipPath id="hboreclip"><circle cx="280" cy="168" r="92"/></clipPath>
+    <pattern id="hgrid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#ffffff" stroke-opacity=".06"/></pattern>
+   </defs>
+   <ellipse cx="280" cy="170" rx="250" ry="170" fill="url(#hglow)"/>
+   <ellipse cx="280" cy="318" rx="210" ry="20" fill="#020f1d" opacity=".45"/>
+   <rect x="120" y="22" width="320" height="296" rx="64" fill="url(#hside)"/>
+   <rect x="128" y="16" width="304" height="292" rx="58" fill="url(#hshell)"/>
+   <path d="M150 40h260" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+   <circle cx="280" cy="168" r="112" fill="#d3e0ed"/>
+   <circle cx="280" cy="168" r="104" fill="none" stroke="#9fb7cf" stroke-width="3"/>
+   <circle cx="280" cy="168" r="92" fill="url(#hbore)"/>
+   <g clip-path="url(#hboreclip)">
+    <g fill="#8fd3ff" opacity=".35" id="hkdots"></g>
+    <path id="hspiral" d="" fill="none" stroke="#ff8fa3" stroke-width="2" stroke-linecap="round"/>
+   </g>
+   <circle cx="280" cy="168" r="92" fill="none" stroke="#ffffff" stroke-opacity=".25" stroke-width="1.5"/>
+   <path d="M196 252 L364 252 L392 300 L168 300 Z" fill="url(#htable)"/>
+   <path d="M168 300 L392 300 L392 310 L168 310 Z" fill="#7f9bb8"/>
+   <path d="M204 258 L356 258" stroke="#ffffff" stroke-width="2" opacity=".7"/>
+   <circle cx="406" cy="44" r="6" fill="#ff8fa3"/>
+   <circle cx="386" cy="44" r="6" fill="#8fd3ff"/>
+   <g class="hwave" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path class="w1" d="M0 352 H70" stroke="#5c87b2" stroke-width="2"/>
+    <path class="w2" id="hsinc" d="" stroke="#ff8fa3" stroke-width="2.5"/>
+    <path class="w3" d="M150 352 H170 L180 334 H230 L240 352 H262 L268 362 H300 L306 352 H330 L340 336 H440 L450 352 H560" stroke="#8fd3ff" stroke-width="2.5"/>
+   </g>
+  </svg>
  </div>
 </header>
 <nav aria-label="章節"><div class="wrap">
@@ -400,7 +467,7 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
 </div></section>
 </main>
 <div id="pop" class="pop" role="dialog" aria-label="名詞定義" hidden></div>
-<footer class="band"><div class="wrap">製作者：JH CHIU x Claude.ai opus 5.5。<span id="views" hidden><span id="viewLabel">本頁瀏覽人次</span> <b id="viewCount">…</b>。</span>版本資訊以 2026 年 11 月為準。系統限制數值為 Siemens 機型的典型值，請向你的機器管理者確認實際規格。</div></footer>
+<footer class="band"><div class="wrap"><svg class="flogo" viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="3" width="34" height="30" rx="9" fill="#d3e0ed"/><circle cx="20" cy="18" r="9" fill="#0b3a66"/><path d="M14 18c1.5 0 2-3 3-3s1.5 6 3 6 1.5-9 3-9" fill="none" stroke="#ff8fa3" stroke-width="1.6" stroke-linecap="round"/><path d="M8 33h24l2 4H6z" fill="#9fb7cf"/></svg><div>製作者：JH CHIU x Claude.ai opus 5.5。<span id="views" hidden><span id="viewLabel">本頁瀏覽人次</span> <b id="viewCount">…</b>。</span>版本資訊以 2026 年 11 月為準。系統限制數值為 Siemens 機型的典型值，請向你的機器管理者確認實際規格。</div></div></footer>
 
 <script>
 {
@@ -787,6 +854,29 @@ const drawQ=()=>{
 $('#qs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.q;if(qa[i]!==undefined)return;qa[i]=+b.dataset.o;store.set('pq-quiz',qa);drawQ()});
 $('#qreset').addEventListener('click',()=>{qa={};store.set('pq-quiz',qa);drawQ()});
 drawQ();
+
+
+// art: chapter icons + hero k-space dots, spiral and RF sinc
+const ICO={
+ lab:'<rect x="2.5" y="4" width="19" height="14" rx="2.5"/><path d="M5 13h2.5l1.5-4 2 7 2-9 1.5 6H19"/><path d="M8 21h8"/>',
+ intro:'<path d="M6 2.5h8l4.5 4.5v14.5H6z"/><path d="M14 2.5V7h4.5"/><path d="M9 12h6M9 15h6M9 18h4"/>',
+ outcome:'<path d="M4 21l6-10 4 6 2.5-3.5L21 21z"/><path d="M14 3v6"/><path d="M14 3h5l-1.5 1.5L19 6h-5"/>',
+ install:'<rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M6.5 9.5l3 2.5-3 2.5M12 15h5"/>',
+ core:'<rect x="3" y="13" width="6" height="7" rx="1.5"/><rect x="9.5" y="8" width="6" height="12" rx="1.5"/><rect x="16" y="4" width="5" height="16" rx="1.5"/>',
+ fid:'<path d="M2 12c1.2-7 2.4-7 3.6 0s2.4 6 3.6 0 2.4-4.5 3.6 0 2.4 3 3.6 0 2.4-1.8 3.6 0"/><path d="M2 20h20"/>',
+ verify:'<circle cx="12" cy="12" r="9"/><path d="M7.5 12.5l3 3 6-6.5"/>',
+ seqfile:'<path d="M6 2.5h12v19H6z"/><path d="M9.5 8l-2 4 2 4M14.5 8l2 4-2 4"/>',
+ scan:'<rect x="2.5" y="3" width="19" height="15" rx="4.5"/><circle cx="12" cy="10.5" r="4.5"/><path d="M5 21h14"/>',
+ recon:'<path d="M3 3h7v7H3zM3 7h7M7 3v7"/><path d="M12.5 6.5h3l-1.5-1.5M15.5 6.5L14 8"/><rect x="14" y="12" width="7.5" height="9" rx="1.5"/><circle cx="17.75" cy="16.5" r="2"/>',
+ debug:'<circle cx="10.5" cy="10.5" r="7"/><path d="M15.5 15.5L21 21"/><path d="M6.5 11h1.5l1-2.5 1.5 5 1.5-3.5h1.5"/>',
+ quiz:'<path d="M4 4.5h16v11H11l-4.5 4v-4H4z"/><path d="M10 8.5a2 2 0 1 1 2.8 1.8c-.5.3-.8.7-.8 1.2"/><path d="M12 13.5v.01"/>',
+ glossary:'<path d="M12 6.5C9.5 4.5 6.5 4 3 4.5v14c3.5-.5 6.5 0 9 2 2.5-2 5.5-2.5 9-2v-14c-3.5-.5-6.5 0-9 2z"/><path d="M12 6.5v14"/>',
+ res:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>'
+};
+document.querySelectorAll('main section').forEach(sec=>{const k=ICO[sec.id];const h=sec.querySelector('h2');if(!k||!h)return;h.classList.add('hasico');h.insertAdjacentHTML('afterbegin',`<span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${k}</svg></span>`)});
+{let d='';for(let y=86;y<=250;y+=12)for(let x=196;x<=364;x+=12)d+=`<circle cx="${x}" cy="${y}" r="1.4"/>`;$('#hkdots').innerHTML=d;
+ let sp='';for(let i=0;i<=420;i++){const t=i/420*7*Math.PI,r=3+t*3.9;sp+=(i?'L':'M')+(280+r*Math.cos(t)).toFixed(1)+' '+(168+r*Math.sin(t)).toFixed(1)}$('#hspiral').setAttribute('d',sp);
+ let sc='';for(let i=0;i<=80;i++){const x=i/80-.5,u=4*x,v=Math.abs(u)<1e-9?1:Math.sin(Math.PI*u)/(Math.PI*u),w=.58+.42*Math.cos(2*Math.PI*x);sc+=(i?'L':'M')+(70+i).toFixed(1)+' '+(352-v*w*30).toFixed(1)}$('#hsinc').setAttribute('d',sc+' L150 352');}
 
 // glossary
 const MQ='https://mriquestions.com/';
