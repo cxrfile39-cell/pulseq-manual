@@ -2,13 +2,34 @@
 <html lang="zh-Hant-TW">
 <head>
 <meta charset="utf-8">
+<meta name="description" content="MRI 脈衝序列 Pulseq 的互動式初學者手冊：可調參數的 2D GRE 實驗室（時序圖、k-space、MATLAB／PyPulseq 程式碼即時更新）、FID 與自旋回波範例、驗證、上機、重建、名詞解釋與測驗。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pulseq 互動手冊">
+<meta property="og:title" content="Pulseq 互動手冊：MRI 脈衝序列初學者指南">
+<meta property="og:description" content="MRI 脈衝序列 Pulseq 的互動式初學者手冊：可調參數的 2D GRE 實驗室（時序圖、k-space、MATLAB／PyPulseq 程式碼即時更新）、FID 與自旋回波範例、驗證、上機、重建、名詞解釋與測驗。">
+<meta property="og:url" content="https://cxrfile39-cell.github.io/pulseq-manual/">
+<meta property="og:image" content="https://cxrfile39-cell.github.io/pulseq-manual/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pulseq 互動手冊封面：MRI 掃描儀插圖與脈衝序列波形">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pulseq 互動手冊：MRI 脈衝序列初學者指南">
+<meta name="twitter:description" content="MRI 脈衝序列 Pulseq 的互動式初學者手冊：可調參數的 2D GRE 實驗室（時序圖、k-space、MATLAB／PyPulseq 程式碼即時更新）、FID 與自旋回波範例、驗證、上機、重建、名詞解釋與測驗。">
+<meta name="twitter:image" content="https://cxrfile39-cell.github.io/pulseq-manual/og.jpg">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%230b3a66'/%3E%3Crect x='6' y='6' width='28' height='25' rx='7.5' fill='%23d3e0ed'/%3E%3Ccircle cx='20' cy='18.5' r='7.6' fill='%2306223f'/%3E%3Cpath d='M14.5 18.5c1.3 0 1.7-2.6 2.6-2.6s1.3 5.2 2.6 5.2 1.3-7.8 2.6-7.8 1.2 2.6 2.4 2.6' fill='none' stroke='%23ff8fa3' stroke-width='1.5' stroke-linecap='round'/%3E%3Cpath d='M11 31h18l2 3.5H9z' fill='%239fb7cf'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0b3a66">
 <link rel="canonical" href="https://cxrfile39-cell.github.io/pulseq-manual/">
 <meta name="author" content="JH CHIU x Claude.ai opus 5.5">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pulseq 互動手冊</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<!-- 標題用的 Noto Serif TC 只下載標題實際用到的字（改標題時請一併更新 text= 參數；缺字會自動改用其他字型） -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700&display=swap&text=-./08ABDEFGHILMPRSTacehiklmnopqstuyz%E3%80%81%E4%B8%80%E4%B8%8A%E4%B8%8B%E4%BA%8B%E4%BA%8C%E4%BA%92%E4%BA%94%E4%BB%80%E4%BB%B6%E4%BD%8D%E4%BD%9C%E4%BD%A0%E5%80%8B%E5%81%9A%E5%82%99%E5%83%8F%E5%85%88%E5%85%A7%E5%85%A8%E5%85%B8%E5%86%8A%E5%86%8D%E5%88%97%E5%88%B0%E5%88%B6%E5%89%87%E5%89%8D%E5%8B%95%E5%8D%80%E5%8F%83%E5%90%8D%E5%96%AE%E5%99%A8%E5%9B%9B%E5%9B%9E%E5%9C%88%E5%9E%8B%E5%A1%8A%E5%AD%B8%E5%AE%89%E5%AE%8C%E5%AE%A4%E5%AF%A6%E5%AF%AB%E5%B0%8B%E5%B0%8D%E5%B0%8F%E5%B0%B1%E5%B7%A5%E5%B7%B2%E5%BA%8F%E5%BB%BA%E5%BC%8F%E5%BD%B1%E5%BF%83%E5%BF%B5%E6%87%82%E6%87%89%E6%88%90%E6%88%96%E6%89%8B%E6%8A%8A%E6%8F%9B%E6%90%9C%E6%93%87%E6%95%B8%E6%96%99%E6%96%B0%E6%97%8B%E6%98%8E%E6%98%AF%E6%9B%B4%E6%9C%89%E6%9F%A5%E6%A0%B8%E6%A1%88%E6%A6%82%E6%A8%A3%E6%A9%9F%E6%AA%94%E6%AA%A2%E6%AD%A5%E6%B3%A2%E6%B5%81%E6%B8%85%E6%B8%AC%E6%BA%90%E7%8B%80%E7%94%A8%E7%97%87%E7%9A%84%E7%9B%B4%E7%9C%8B%E7%A2%BC%E7%A8%8B%E7%AC%AC%E7%AE%97%E7%B3%BB%E7%B5%90%E7%B5%B1%E7%B7%9A%E7%BF%92%E8%83%BD%E8%87%AA%E8%88%87%E8%A1%8C%E8%A3%9D%E8%A6%81%E8%A6%8F%E8%A7%A3%E8%A8%AD%E8%A9%9E%E8%AA%AA%E8%AD%89%E8%AD%AF%E8%AE%80%E8%B3%87%E8%B7%A1%E8%B7%AF%E8%BB%8C%E8%BB%9F%E8%BC%89%E8%BF%B4%E9%80%A3%E9%80%B1%E9%83%A8%E9%87%8B%E9%87%8D%E9%8C%AF%E9%95%B7%E9%99%90%E9%99%A4%E9%9A%A8%E9%9C%80%E9%A0%85%E9%A0%86%E9%A9%97%E9%A9%9F%E9%AB%94%E9%BA%BC%E9%BB%9E%EF%BC%88%EF%BC%89%EF%BC%8C%EF%BC%9A" rel="stylesheet">
 <style>
 /* VOICE everyday learning tool, precise like a lab notebook
    IDEA the pulse-sequence timing diagram printed in an MR physics textbook, made live
@@ -41,6 +62,16 @@ nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid
 nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:6px max(5vw,16px)}
 nav a{flex:none;text-decoration:none;color:var(--ink);padding:10px 12px;border-radius:8px;font-size:15px}
 nav a:hover,nav a:focus-visible{background:var(--panel)}
+nav a.on{background:var(--head);color:#fff;font-weight:700}
+#totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:9;width:52px;height:52px;border-radius:50%;border:0;background:var(--head);color:#fff;box-shadow:0 6px 18px rgba(4,26,49,.35);display:grid;place-items:center;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s}
+#totop.show{opacity:1;transform:none;pointer-events:auto}
+#totop svg{width:24px;height:24px}
+.sewrap{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px}
+.sefig{width:100%;height:auto;display:block}
+.sefig text{paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.sharep{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sharep input{font-size:13px;flex:1 1 100%}
+.sharep .ok{font-size:14px;color:var(--ok)}
 .lab{display:grid;grid-template-columns:300px minmax(0,1fr);gap:28px;align-items:start}
 .ctrl{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
 .ctrl .row{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:8px;align-items:center;margin-bottom:8px}
@@ -222,7 +253,7 @@ footer .flogo{flex:none;width:40px;height:40px}
  </div>
 </header>
 <nav aria-label="章節"><div class="wrap">
- <a href="#lab">GRE 實驗室</a><a href="#intro">認識 Pulseq</a><a href="#outcome">學完能做什麼</a><a href="#install">安裝</a><a href="#core">核心概念</a><a href="#fid">FID</a><a href="#verify">驗證</a><a href="#seqfile">.seq 檔</a><a href="#scan">上機</a><a href="#recon">重建</a><a href="#debug">除錯</a><a href="#quiz">測驗</a><a href="#glossary">名詞解釋</a><a href="#res">資源</a>
+ <a href="#lab">GRE 實驗室</a><a href="#intro">認識 Pulseq</a><a href="#outcome">學完能做什麼</a><a href="#install">安裝</a><a href="#core">核心概念</a><a href="#fid">FID</a><a href="#se">自旋回波</a><a href="#verify">驗證</a><a href="#seqfile">.seq 檔</a><a href="#scan">上機</a><a href="#recon">重建</a><a href="#debug">除錯</a><a href="#quiz">測驗</a><a href="#glossary">名詞解釋</a><a href="#res">資源</a>
 </div></nav>
 
 <div id="updbanner" class="upd" hidden><div class="wrap"><span id="updtext"></span> <a href="#res">查看</a></div></div>
@@ -236,7 +267,7 @@ footer .flogo{flex:none;width:40px;height:40px}
      <button data-p="std">標準 128²</button><button data-p="hi">高解析 256²</button><button data-p="fast">快速 TR 6 ms</button>
     </div>
     <form id="form"></form>
-    <button id="reset" type="button">還原預設</button>
+    <div class="sharep"><button id="reset" type="button">還原預設</button><button id="sharep" type="button">複製參數連結</button><span class="ok" id="sharemsg" aria-live="polite"></span><input id="shareurl" type="text" readonly hidden aria-label="參數連結"></div>
    </div>
    <p class="note" style="margin-top:10px">計算方式仿照 Pulseq 的 makeTrapezoid 與官方 writeGradientEcho.m；RF 死時間 100 µs、ringdown 20 µs、ADC 死時間 10 µs、梯度柵格 10 µs。</p>
   </div>
@@ -365,6 +396,50 @@ footer .flogo{flex:none;width:40px;height:40px}
  <p><b>練習：</b>翻轉角改成 30°、TR 改成 500 ms，重新匯出並用 <code>seq.plot()</code> 確認。然後回到上方實驗室，試著把 TE 調到低於最短 TE，看會出現什麼錯誤。</p>
 </div></section>
 
+<section class="band lesson" id="se"><div class="wrap">
+ <h2>第二個影像序列：自旋回波（SE）</h2>
+ <div class="cols">
+  <div>
+   <p>自旋回波在 90° 激發後隔 TE/2 打一個 180° 重聚相脈衝，再過 TE/2 自旋重新聚相形成回波。它能抵消磁場不均勻造成的失相，得到 T2 加權而非 T2* 加權的訊號。和 GRE 相比，要多注意三件事：</p>
+   <ul>
+    <li><b>兩段延遲都要算：</b>90° 中心到 180° 中心、180° 中心到回波中心，都必須剛好是 TE/2。</li>
+    <li><b>180° 會把 k-space 位置翻到對面：</b>所以放在 180° 之前的讀出預置梯度面積要取「正」的一半，而不是 GRE 的負一半。</li>
+    <li><b>180° 兩側加對稱的 crusher：</b>同一軸、相同面積的梯度，消除 180° 不完美產生的雜訊號；對稱才不會破壞回波本身。</li>
+   </ul>
+   <p class="note">翻轉角大、TR 短時 SE 的 SAR 比 GRE 高很多，上機前務必確認。</p>
+  </div>
+  <div class="sewrap">
+  <svg class="sefig" viewBox="0 0 640 300" role="img" aria-label="自旋回波時序：90° 激發、TE/2 後 180° 重聚相、再 TE/2 出現回波">
+   <g font-size="20" fill="var(--ink)">
+    <text x="4" y="66">RF</text><text x="4" y="136">Gz</text><text x="4" y="196">Gx</text><text x="4" y="256">訊號</text>
+   </g>
+   <g stroke="var(--line)"><path d="M56 60H630M56 130H630M56 190H630M56 250H630"/></g>
+   <g fill="none" stroke="var(--red)" stroke-width="2.2"><path id="se90" d=""/><path id="se180" d=""/></g>
+   <text x="96" y="22" text-anchor="middle" font-size="19" fill="var(--red)" font-weight="700">90°</text>
+   <text x="316" y="22" text-anchor="middle" font-size="19" fill="var(--red)" font-weight="700">180°</text>
+   <g fill="var(--blue)" fill-opacity=".2" stroke="var(--blue)" stroke-width="1.6">
+    <path d="M70 130l6-26h40l6 26z"/><path d="M128 130l5 14h22l5-14z"/>
+    <path d="M234 130l8-24h22l8 24z"/><path d="M290 130l6-26h40l6 26z"/><path d="M352 130l8-24h22l8 24z"/>
+    <path d="M150 190l5-18h30l5 18z"/><path d="M455 190l6-20h118l6 20z"/>
+   </g>
+   <rect x="461" y="232" width="118" height="36" fill="var(--ink)" fill-opacity=".07" stroke="var(--ink)" stroke-width="1"/>
+   <path id="seecho" d="" fill="none" stroke="var(--ink)" stroke-width="1.8"/>
+   <path id="sefid" d="" fill="none" stroke="var(--mute)" stroke-width="1.4"/>
+   <text x="253" y="94" text-anchor="middle" font-size="17" fill="var(--mute)">crusher</text>
+   <text x="371" y="94" text-anchor="middle" font-size="17" fill="var(--mute)">crusher</text>
+   <text x="170" y="162" text-anchor="middle" font-size="17" fill="var(--mute)">預置（正）</text>
+   <text x="520" y="162" text-anchor="middle" font-size="17" fill="var(--mute)">讀出 + ADC</text>
+   <g stroke="var(--red)" stroke-width="1.2" stroke-dasharray="3 3"><path d="M96 70V284M316 70V284M520 230V284"/></g>
+   <g stroke="var(--red)" stroke-width="2"><path d="M96 284H316M316 284H520"/></g>
+   <text x="206" y="278" text-anchor="middle" font-size="19" font-weight="700" fill="var(--red)">TE/2</text>
+   <text x="418" y="278" text-anchor="middle" font-size="19" font-weight="700" fill="var(--red)">TE/2</text>
+  </svg>
+  </div>
+ </div>
+ <div class="code" data-k="se"></div>
+ <p><b>練習：</b>把 TE 從 20 ms 改成 80 ms，用 <code>seq.plot()</code> 看兩段延遲怎麼跟著變長；再把預置梯度的正負號改反，畫 k-space 看讀出線跑到哪裡去。</p>
+</div></section>
+
 <section class="band lesson" id="verify"><div class="wrap">
  <h2>驗證：上機前的五項檢查</h2>
  <p>電腦上檢查只要幾秒，機器上失敗會浪費掃描時段。PNS 估計需要廠商提供的硬體描述檔（Siemens 為 .asc）。</p>
@@ -466,6 +541,7 @@ footer .flogo{flex:none;width:40px;height:40px}
  </div>
 </div></section>
 </main>
+<button id="totop" type="button" aria-label="回到頂端"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg></button>
 <div id="pop" class="pop" role="dialog" aria-label="名詞定義" hidden></div>
 <footer class="band"><div class="wrap"><svg class="flogo" viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="3" width="34" height="30" rx="9" fill="#d3e0ed"/><circle cx="20" cy="18" r="9" fill="#0b3a66"/><path d="M14 18c1.5 0 2-3 3-3s1.5 6 3 6 1.5-9 3-9" fill="none" stroke="#ff8fa3" stroke-width="1.6" stroke-linecap="round"/><path d="M8 33h24l2 4H6z" fill="#9fb7cf"/></svg><div>製作者：JH CHIU x Claude.ai opus 5.5。<span id="views" hidden><span id="viewLabel">本頁瀏覽人次</span> <b id="viewCount">…</b>。</span>版本資訊以 2026 年 11 月為準。系統限制數值為 Siemens 機型的典型值，請向你的機器管理者確認實際規格。</div></div></footer>
 
@@ -482,6 +558,9 @@ const FIELDS=[['fov','FOV','mm','dk'],['nx','Nx 讀出點數','','matrix'],['ny'
 const PRE={std:{fov:256,nx:128,ny:128,thk:3,fa:10,te:5,tr:12,ro:3.2,rfdur:3,tbw:4,pre:1,gmax:28,smax:150},hi:{fov:256,nx:256,ny:256,thk:3,fa:10,te:6,tr:15,ro:5.12,rfdur:3,tbw:4,pre:1.2,gmax:28,smax:150},fast:{fov:220,nx:96,ny:96,thk:5,fa:15,te:3,tr:6,ro:1.92,rfdur:1,tbw:2.7,pre:0.6,gmax:40,smax:180}};
 let P=Object.assign({},PRE.std,store.get('pq-lab',{}));
 let line=40,timer=null,RES=null,genLang='m';
+const SITE='https://cxrfile39-cell.github.io/pulseq-manual/';
+let fromLink=false;
+try{const qs=new URLSearchParams(location.search);for(const [k] of FIELDS){const v=parseFloat(qs.get(k));if(qs.has(k)&&isFinite(v)&&v>0){P[k]=(k==='nx'||k==='ny')?Math.max(2,Math.round(v/2)*2):v;fromLink=true}}const l=parseInt(qs.get('line'));if(isFinite(l)&&l>0)line=l}catch(e){}
 
 $('#form').innerHTML=FIELDS.map(([k,l,u,g])=>`<div class="row"><label for="f-${k}"><button type="button" class="term" data-g="${g}">${l}</button> <small>${u}</small></label><input id="f-${k}" name="${k}" type="number" step="any" inputmode="decimal"></div>`).join('');
 const fill=()=>{for(const [k] of FIELDS)$('#f-'+k).value=P[k]};
@@ -759,6 +838,105 @@ ok, err = seq.check_timing()
 seq.plot()
 seq.set_definition('Name', 'fid')
 seq.write('fid.seq')`},
+ se:{m:`sys = mr.opts('MaxGrad', 28, 'GradUnit', 'mT/m', 'MaxSlew', 150, 'SlewUnit', 'T/m/s', ...
+              'rfRingdownTime', 20e-6, 'rfDeadTime', 100e-6, 'adcDeadTime', 10e-6);
+seq = mr.Sequence(sys);
+
+fov = 256e-3; Nx = 128; Ny = 128; thk = 5e-3;
+TE = 20e-3; TR = 500e-3; roDuration = 3.2e-3;
+
+% 90° 激發（同時回傳選層梯度與重聚相梯度）與 180° 重聚相脈衝
+[rf90, gz90, gzReph] = mr.makeSincPulse(pi/2, 'Duration', 3e-3, 'SliceThickness', thk, ...
+    'apodization', 0.5, 'timeBwProduct', 4, 'use', 'excitation', 'system', sys);
+[rf180, gz180] = mr.makeSincPulse(pi, 'Duration', 3e-3, 'SliceThickness', thk, ...
+    'apodization', 0.5, 'timeBwProduct', 4, 'use', 'refocusing', 'system', sys);
+
+% 讀出、ADC；預置面積取「正」的一半，因為 180° 會把 k-space 翻到對面
+deltak = 1/fov;
+gx  = mr.makeTrapezoid('x', 'FlatArea', Nx*deltak, 'FlatTime', roDuration, 'system', sys);
+adc = mr.makeAdc(Nx, 'Duration', gx.flatTime, 'Delay', gx.riseTime, 'system', sys);
+gxPre = mr.makeTrapezoid('x', 'Area', gx.area/2, 'Duration', 1e-3, 'system', sys);
+phaseAreas = ((0:Ny-1) - Ny/2) * deltak;
+
+% 180° 兩側對稱的 crusher
+gzCrush = mr.makeTrapezoid('z', 'Area', 4/thk, 'system', sys);
+
+% 兩段 TE/2 延遲：90° 中心→180° 中心、180° 中心→回波中心
+t90toEnd   = mr.calcDuration(rf90, gz90) - (rf90.delay + rf90.center);
+t180toCtr  = rf180.delay + rf180.center;
+t180toEnd  = mr.calcDuration(rf180, gz180) - t180toCtr;
+R = sys.gradRasterTime;
+delayTE1 = round((TE/2 - t90toEnd - 1e-3 - mr.calcDuration(gzCrush) - t180toCtr)/R)*R;
+delayTE2 = round((TE/2 - t180toEnd - mr.calcDuration(gzCrush) - mr.calcDuration(gx)/2)/R)*R;
+assert(delayTE1 > 0 && delayTE2 > 0, 'TE 太短');
+tUsed = mr.calcDuration(rf90, gz90) + 1e-3 + delayTE1 + 2*mr.calcDuration(gzCrush) ...
+      + mr.calcDuration(rf180, gz180) + delayTE2 + mr.calcDuration(gx);
+delayTR = ceil((TR - tUsed)/R)*R;
+
+for i = 1:Ny
+    seq.addBlock(rf90, gz90);
+    gyPre = mr.makeTrapezoid('y', 'Area', phaseAreas(i), 'Duration', 1e-3, 'system', sys);
+    seq.addBlock(gxPre, gyPre, gzReph);              % 預置、相位編碼、選層重聚相
+    seq.addBlock(mr.makeDelay(delayTE1));
+    seq.addBlock(gzCrush);                           % crusher（前）
+    seq.addBlock(rf180, gz180);
+    seq.addBlock(gzCrush);                           % crusher（後）
+    seq.addBlock(mr.makeDelay(delayTE2));
+    seq.addBlock(gx, adc, mr.makeLabel('SET', 'LIN', i-1));
+    seq.addBlock(mr.makeDelay(delayTR));
+end
+
+[ok, err] = seq.checkTiming;
+seq.setDefinition('FOV', [fov fov thk]);
+seq.setDefinition('Name', 'se');
+seq.write('se.seq');`,p:`import numpy as np
+import pypulseq as pp
+
+sys = pp.Opts(max_grad=28, grad_unit='mT/m', max_slew=150, slew_unit='T/m/s',
+              rf_ringdown_time=20e-6, rf_dead_time=100e-6, adc_dead_time=10e-6)
+seq = pp.Sequence(system=sys)
+fov, Nx, Ny, thk = 256e-3, 128, 128, 5e-3
+TE, TR, ro_dur = 20e-3, 500e-3, 3.2e-3
+R = sys.grad_raster_time
+
+rf90, gz90, gz_reph = pp.make_sinc_pulse(flip_angle=np.pi/2, duration=3e-3, slice_thickness=thk,
+    apodization=0.5, time_bw_product=4, use='excitation', system=sys, return_gz=True)
+rf180, gz180, _ = pp.make_sinc_pulse(flip_angle=np.pi, duration=3e-3, slice_thickness=thk,
+    apodization=0.5, time_bw_product=4, use='refocusing', system=sys, return_gz=True)
+
+deltak = 1/fov
+gx  = pp.make_trapezoid(channel='x', flat_area=Nx*deltak, flat_time=ro_dur, system=sys)
+adc = pp.make_adc(num_samples=Nx, duration=gx.flat_time, delay=gx.rise_time, system=sys)
+gx_pre = pp.make_trapezoid(channel='x', area=gx.area/2, duration=1e-3, system=sys)   # 正的一半
+phase_areas = (np.arange(Ny) - Ny/2) * deltak
+gz_crush = pp.make_trapezoid(channel='z', area=4/thk, system=sys)
+
+t90_to_end  = pp.calc_duration(rf90, gz90) - (rf90.delay + pp.calc_rf_center(rf90)[0])
+t180_to_ctr = rf180.delay + pp.calc_rf_center(rf180)[0]
+t180_to_end = pp.calc_duration(rf180, gz180) - t180_to_ctr
+delay_te1 = round((TE/2 - t90_to_end - 1e-3 - pp.calc_duration(gz_crush) - t180_to_ctr)/R)*R
+delay_te2 = round((TE/2 - t180_to_end - pp.calc_duration(gz_crush) - pp.calc_duration(gx)/2)/R)*R
+assert delay_te1 > 0 and delay_te2 > 0, 'TE 太短'
+t_used = (pp.calc_duration(rf90, gz90) + 1e-3 + delay_te1 + 2*pp.calc_duration(gz_crush)
+          + pp.calc_duration(rf180, gz180) + delay_te2 + pp.calc_duration(gx))
+delay_tr = np.ceil((TR - t_used)/R)*R
+
+for i in range(Ny):
+    seq.add_block(rf90, gz90)
+    gy_pre = pp.make_trapezoid(channel='y', area=phase_areas[i], duration=1e-3, system=sys)
+    seq.add_block(gx_pre, gy_pre, gz_reph)
+    seq.add_block(pp.make_delay(delay_te1))
+    seq.add_block(gz_crush)
+    seq.add_block(rf180, gz180)
+    seq.add_block(gz_crush)
+    seq.add_block(pp.make_delay(delay_te2))
+    seq.add_block(gx, adc, pp.make_label(type='SET', label='LIN', value=i))
+    seq.add_block(pp.make_delay(delay_tr))
+
+ok, err = seq.check_timing()
+seq.set_definition('FOV', [fov, fov, thk])
+seq.set_definition('Name', 'se')
+seq.write('se.seq')`},
  recon:{m:`twix = mapVBVD('meas_xxx.dat');          % 讀 Siemens 原始資料
 if iscell(twix), twix = twix{end}; end
 raw = twix.image.unsorted();              % [Nx, Ncoil, Nadc]
@@ -794,12 +972,12 @@ function update(){
  const lr=$('#line');lr.max=P.ny;if(line>P.ny)line=P.ny;lr.value=line;
  $('#lineval').textContent=line+' / '+P.ny;
  figs(RES);status(RES);drawSeq();drawK();genEl._show();
- store.set('pq-lab',P);
+ if(!fromLink)store.set('pq-lab',P);
 }
-$('#form').addEventListener('input',e=>{const k=e.target.name,v=parseFloat(e.target.value);if(!k||!isFinite(v)||v<=0)return;P[k]=(k==='nx'||k==='ny')?Math.max(2,Math.round(v/2)*2):v;update()});
+$('#form').addEventListener('input',e=>{fromLink=false;const k=e.target.name,v=parseFloat(e.target.value);if(!k||!isFinite(v)||v<=0)return;P[k]=(k==='nx'||k==='ny')?Math.max(2,Math.round(v/2)*2):v;update()});
 $('#form').addEventListener('submit',e=>e.preventDefault());
-document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>{P=Object.assign({},PRE[b.dataset.p]);line=Math.round(P.ny*0.3);fill();update()}));
-$('#reset').addEventListener('click',()=>{P=Object.assign({},PRE.std);line=40;fill();update()});
+document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>{fromLink=false;P=Object.assign({},PRE[b.dataset.p]);line=Math.round(P.ny*0.3);fill();update()}));
+$('#reset').addEventListener('click',()=>{fromLink=false;P=Object.assign({},PRE.std);line=40;fill();update()});
 $('#line').addEventListener('input',e=>{line=+e.target.value;$('#lineval').textContent=line+' / '+P.ny;drawSeq();drawK()});
 $('#play').addEventListener('click',()=>{const b=$('#play');if(timer){clearInterval(timer);timer=null;b.textContent='播放';return}b.textContent='暫停';const st=Math.max(1,Math.round(P.ny/64));timer=setInterval(()=>{line+=st;if(line>P.ny)line=1;$('#line').value=line;$('#lineval').textContent=line+' / '+P.ny;drawSeq();drawK()},90)});
 const roS=new ResizeObserver(drawSeq);roS.observe(sv);
@@ -856,6 +1034,25 @@ $('#qreset').addEventListener('click',()=>{qa={};store.set('pq-quiz',qa);drawQ()
 drawQ();
 
 
+// share current GRE parameters
+const shareLink=()=>SITE+'?'+FIELDS.map(([k])=>k+'='+encodeURIComponent(+P[k].toFixed(4))).join('&')+'&line='+line+'#lab';
+$('#sharep').addEventListener('click',async()=>{const u=shareLink(),msg=$('#sharemsg'),box=$('#shareurl');try{await navigator.clipboard.writeText(u);msg.textContent='已複製，貼給別人就能看到同一組參數';box.hidden=true}catch(e){box.hidden=false;box.value=u;box.focus();box.select();msg.textContent='請長按或按 Ctrl+C 複製下方連結'}setTimeout(()=>msg.textContent='',4000)});
+if(fromLink){const n=document.createElement('p');n.className='note';n.textContent='已載入連結中的參數。按「還原預設」可回到標準設定。';$('#form').before(n)}
+
+// nav: highlight current chapter, back-to-top
+{const links=[...document.querySelectorAll('nav a')],nav=document.querySelector('nav .wrap'),map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+ const setOn=id=>{const a=map.get(id);if(!a||a.classList.contains('on'))return;links.forEach(x=>{x.classList.remove('on');x.removeAttribute('aria-current')});a.classList.add('on');a.setAttribute('aria-current','true');nav.scrollTo({left:a.offsetLeft-nav.clientWidth/2+a.offsetWidth/2,behavior:'smooth'})};
+ const navIO=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)setOn(e.target.id)})},{rootMargin:'-40% 0px -55% 0px'});
+ map.forEach((a,id)=>{const el=document.getElementById(id);if(el)navIO.observe(el)});
+ const tt=$('#totop');const onScroll=()=>tt.classList.toggle('show',scrollY>900);addEventListener('scroll',onScroll,{passive:true});onScroll();
+ tt.addEventListener('click',()=>{const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;scrollTo({top:0,behavior:rm?'auto':'smooth'});links.forEach(x=>{x.classList.remove('on');x.removeAttribute('aria-current')})});}
+
+// SE diagram shapes
+{const sinc=(cx,w,h,y)=>{let d='';for(let i=0;i<=60;i++){const x=i/60-.5,u=4*x,v=Math.abs(u)<1e-9?1:Math.sin(Math.PI*u)/(Math.PI*u),a=.5+.5*Math.cos(2*Math.PI*x);d+=(i?'L':'M')+(cx-w/2+i*w/60).toFixed(1)+' '+(y-v*a*h).toFixed(1)}return d};
+ $('#se90').setAttribute('d',sinc(96,52,26,60));$('#se180').setAttribute('d',sinc(316,52,40,60));
+ let e='',f='';for(let i=0;i<=118;i++){const t=(i-59)/16;e+=(i?'L':'M')+(461+i)+' '+(250-Math.cos(t*5)*Math.exp(-t*t)*14).toFixed(1)}
+ for(let i=0;i<=90;i++){const t=i/90;f+=(i?'L':'M')+(124+i*1.4).toFixed(1)+' '+(250-Math.cos(t*30)*Math.exp(-t*4)*14).toFixed(1)}
+ $('#seecho').setAttribute('d',e);$('#sefid').setAttribute('d',f);}
 // art: chapter icons + hero k-space dots, spiral and RF sinc
 const ICO={
  lab:'<rect x="2.5" y="4" width="19" height="14" rx="2.5"/><path d="M5 13h2.5l1.5-4 2 7 2-9 1.5 6H19"/><path d="M8 21h8"/>',
@@ -863,6 +1060,7 @@ const ICO={
  outcome:'<path d="M4 21l6-10 4 6 2.5-3.5L21 21z"/><path d="M14 3v6"/><path d="M14 3h5l-1.5 1.5L19 6h-5"/>',
  install:'<rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M6.5 9.5l3 2.5-3 2.5M12 15h5"/>',
  core:'<rect x="3" y="13" width="6" height="7" rx="1.5"/><rect x="9.5" y="8" width="6" height="12" rx="1.5"/><rect x="16" y="4" width="5" height="16" rx="1.5"/>',
+ se:'<path d="M2 16h3l1.5-9 1.5 9h4l2-12 2 12h6"/><path d="M15 20h6"/>',
  fid:'<path d="M2 12c1.2-7 2.4-7 3.6 0s2.4 6 3.6 0 2.4-4.5 3.6 0 2.4 3 3.6 0 2.4-1.8 3.6 0"/><path d="M2 20h20"/>',
  verify:'<circle cx="12" cy="12" r="9"/><path d="M7.5 12.5l3 3 6-6.5"/>',
  seqfile:'<path d="M6 2.5h12v19H6z"/><path d="M9.5 8l-2 4 2 4M14.5 8l2 4-2 4"/>',
