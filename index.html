@@ -292,6 +292,7 @@ footer .flogo{flex:none;width:40px;height:40px}
   </div>
   <div>
    <h3 style="margin-top:0">對應的程式碼（隨參數更新）</h3>
+   <p class="note">三組預設產生的 Python 程式碼都已用 PyPulseq 實際執行並通過 check_timing。TE 可能比設定值多約 10 µs，這是延遲向上取整到 10 µs 柵格造成的，與官方範例相同。</p>
    <div class="code" data-gen="1"></div>
   </div>
  </div>
@@ -393,6 +394,7 @@ footer .flogo{flex:none;width:40px;height:40px}
  <h2>第一個序列：FID</h2>
  <p>一個 90° 硬脈衝、一段 ADC、一段等待。沒有梯度，最適合拿來確認「安裝 → 匯出 → 上機」整條路是通的。注意 <code>calcDuration(rf)</code> 已包含死時間與 ringdown；時間用秒、角度用弧度。</p>
  <div class="code" data-k="fid"></div>
+ <p class="note">Python 版已用 PyPulseq 實際執行，check_timing 通過。</p>
  <p><b>練習：</b>翻轉角改成 30°、TR 改成 500 ms，重新匯出並用 <code>seq.plot()</code> 確認。然後回到上方實驗室，試著把 TE 調到低於最短 TE，看會出現什麼錯誤。</p>
 </div></section>
 
@@ -437,6 +439,7 @@ footer .flogo{flex:none;width:40px;height:40px}
   </div>
  </div>
  <div class="code" data-k="se"></div>
+ <p class="note">Python 版已用 PyPulseq（GitHub 2026-12-07 版）實際執行：check_timing 通過，TE 20.00 ms、TR 500 ms，總掃描時間 64 秒。MATLAB 版寫法相同，尚未在 MATLAB 實測。</p>
  <p><b>練習：</b>把 TE 從 20 ms 改成 80 ms，用 <code>seq.plot()</code> 看兩段延遲怎麼跟著變長；再把預置梯度的正負號改反，畫 k-space 看讀出線跑到哪裡去。</p>
 </div></section>
 
