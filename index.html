@@ -292,7 +292,7 @@ footer .flogo{flex:none;width:40px;height:40px}
   </div>
   <div>
    <h3 style="margin-top:0">對應的程式碼（隨參數更新）</h3>
-   <p class="note">三組預設產生的 Python 程式碼都已用 PyPulseq 實際執行並通過 check_timing。TE 可能比設定值多約 10 µs，這是延遲向上取整到 10 µs 柵格造成的，與官方範例相同。</p>
+   <p class="note">三組預設產生的 Python 與 MATLAB 程式碼都已實際執行並通過時序檢查（PyPulseq；GNU Octave 11.3.0 搭配 Pulseq 2026-12-22 原始碼）。TE 可能比設定值多約 10 µs，這是延遲向上取整到 10 µs 柵格造成的，與官方範例相同。</p>
    <div class="code" data-gen="1"></div>
   </div>
  </div>
@@ -359,7 +359,7 @@ footer .flogo{flex:none;width:40px;height:40px}
   <tr><td>Julia</td><td>執行 KomaMRI</td><td><a href="https://julialang.org/downloads/">julialang.org/downloads</a></td><td>官方建議用 juliaup 安裝</td></tr>
   <tr><td>KomaMRI</td><td>Julia 序列模擬（有圖形介面）</td><td><a href="https://github.com/JuliaHealth/KomaMRI.jl">GitHub</a>、<a href="https://juliahealth.github.io/KomaMRI.jl/dev/">說明文件</a></td><td>Julia 中輸入 <code>] add KomaMRI</code>，再 <code>using KomaMRI; KomaUI()</code></td></tr>
  </tbody></table></div>
- <p class="note">版本資訊查於 2026-11-27。</p>
+ <p class="note">版本資訊查於 2026-12-31。MATLAB R2026b 移除了 Java，舊版 Pulseq 寫檔時計算 MD5 會失敗；請用 2026-12-15 之後的原始碼。Octave 請用新版（11.3.0 測試可用，8.4 無法執行）。</p>
 </div></section>
 
 <section class="band lesson" id="core"><div class="wrap">
@@ -439,7 +439,7 @@ footer .flogo{flex:none;width:40px;height:40px}
   </div>
  </div>
  <div class="code" data-k="se"></div>
- <p class="note">Python 版已用 PyPulseq（GitHub 2026-12-07 版）實際執行：check_timing 通過，TE 20.00 ms、TR 500 ms，總掃描時間 64 秒。MATLAB 版寫法相同，尚未在 MATLAB 實測。</p>
+ <p class="note">Python 版已用 PyPulseq（GitHub 2026-12-07 版）實際執行：check_timing 通過，TE 20.00 ms、TR 500 ms，總掃描時間 64 秒。MATLAB 版已用官方原始碼（2026-12-22）在 GNU Octave 11.3.0 執行：checkTiming 通過，TE 20.00 ms、TR 500 ms、64 秒，結果一致；尚未在 MATLAB 本身實測。</p>
  <p><b>練習：</b>把 TE 從 20 ms 改成 80 ms，用 <code>seq.plot()</code> 看兩段延遲怎麼跟著變長；再把預置梯度的正負號改反，畫 k-space 看讀出線跑到哪裡去。</p>
 </div></section>
 
@@ -453,7 +453,7 @@ footer .flogo{flex:none;width:40px;height:40px}
 
 <section class="band lesson" id="seqfile"><div class="wrap">
  <h2>讀懂 .seq 檔：點一行看說明</h2>
- <p>重複的事件只存一次、以編號引用，所以幾千個 TR 也很小。以下是依第 5 章 GRE 簡化的範例，數字僅示意；完整規格見 Pulseq 網站的 specification.pdf。</p>
+ <p>重複的事件只存一次、以編號引用，所以幾千個 TR 也很小。以下是依第 5 章 GRE （標準 128²）用 Pulseq 實際匯出後節錄；完整規格見 Pulseq 網站的 specification.pdf。</p>
  <div class="seqv">
   <pre class="mono" id="seqlines"></pre>
   <div class="explain" id="seqexp" aria-live="polite"></div>
@@ -465,7 +465,7 @@ footer .flogo{flex:none;width:40px;height:40px}
   <h2>上機：先有直譯器，再有安全</h2>
   <p>直譯器需先與廠商簽研究合作協議再取得，請與機器管理者一起處理。</p>
   <div class="tbl"><table class="stack"><thead><tr><th>平台</th><th>備註</th></tr></thead><tbody>
-   <tr><td>Siemens</td><td>官方直譯器 v1.5.2（2026 年 2 月）；v1.5.2p1（4 月）為純修正版，改善 table undocked 當機</td></tr>
+   <tr><td>Siemens</td><td>官方直譯器 v1.5.2（2026 年 2 月）；v1.5.2p1（4 月）為純修正版，改善 table undocked 當機。官方原始碼 2026-12-22 已加入對 v1.5.3 直譯器與 XA80／XB10 的調整，但官網尚未公告發布</td></tr>
    <tr><td>GE</td><td>TOPPE / Pulseq on GE，先把 .seq 轉成 GE 可執行格式</td></tr>
    <tr><td>Philips</td><td>兩個直譯器發表於 ISMRM 2024，需向作者索取</td></tr>
    <tr><td>United Imaging</td><td>有支援，向廠商洽詢</td></tr>
@@ -701,7 +701,7 @@ fov = ${p.fov}e-3; Nx = ${p.nx}; Ny = ${p.ny}; sliceThickness = ${p.thk}e-3;
 alpha = ${p.fa}; TE = ${p.te}e-3; TR = ${p.tr}e-3; roDuration = ${p.ro}e-3;
 
 [rf, gz] = mr.makeSincPulse(alpha*pi/180, 'Duration', ${p.rfdur}e-3, 'SliceThickness', sliceThickness, ...
-    'apodization', 0.42, 'timeBwProduct', ${p.tbw}, 'system', sys);
+    'apodization', 0.42, 'timeBwProduct', ${p.tbw}, 'use', 'excitation', 'system', sys);
 deltak = 1/fov;
 gx = mr.makeTrapezoid('x', 'FlatArea', Nx*deltak, 'FlatTime', roDuration, 'system', sys);
 adc = mr.makeAdc(Nx, 'Duration', gx.flatTime, 'Delay', gx.riseTime, 'system', sys);
@@ -746,7 +746,7 @@ R = sys.grad_raster_time
 
 rf, gz, _ = pp.make_sinc_pulse(flip_angle=alpha*np.pi/180, duration=${p.rfdur}e-3,
     slice_thickness=thk, apodization=0.42, time_bw_product=${p.tbw},
-    system=sys, return_gz=True)
+    use='excitation', system=sys, return_gz=True)
 deltak = 1/fov
 gx = pp.make_trapezoid(channel='x', flat_area=Nx*deltak, flat_time=ro_dur, system=sys)
 adc = pp.make_adc(num_samples=Nx, duration=gx.flat_time, delay=gx.rise_time, system=sys)
@@ -807,7 +807,7 @@ seq = mr.Sequence(sys);
 Nx = 4096; adcDur = 256e-3;   % dwell = 62.5 µs
 rfDur = 500e-6; TR = 1; Nrep = 4;
 
-rf  = mr.makeBlockPulse(pi/2, 'Duration', rfDur, 'system', sys);
+rf  = mr.makeBlockPulse(pi/2, 'Duration', rfDur, 'use', 'excitation', 'system', sys);
 adc = mr.makeAdc(Nx, 'Duration', adcDur, 'Delay', sys.adcDeadTime, 'system', sys);
 delayTR = TR - mr.calcDuration(rf) - mr.calcDuration(adc);
 
@@ -829,7 +829,7 @@ seq = pp.Sequence(system=sys)
 
 Nx, adc_dur, rf_dur, TR, Nrep = 4096, 256e-3, 500e-6, 1.0, 4
 
-rf  = pp.make_block_pulse(flip_angle=np.pi/2, duration=rf_dur, system=sys)
+rf  = pp.make_block_pulse(flip_angle=np.pi/2, duration=rf_dur, use='excitation', system=sys)
 adc = pp.make_adc(num_samples=Nx, duration=adc_dur, delay=sys.adc_dead_time, system=sys)
 delay_tr = TR - pp.calc_duration(rf) - pp.calc_duration(adc)
 
@@ -1013,7 +1013,7 @@ $('#check').addEventListener('change',e=>{const i=+e.target.dataset.i;ck=e.targe
 drawCk();
 
 // .seq explorer
-const SEQ=[['# Pulseq sequence file','註解行。檔頭由 seq.write 自動產生，包含工具版本。'],['[VERSION]','格式版本區段。直譯器會先讀它，版本不相容就拒絕執行。',1],['major 1','主版本號。'],['minor 5','次版本號：1.5.x 的檔案需要 1.5.x 的直譯器。'],['revision 0','修訂號。'],['[DEFINITIONS]','全域設定：柵格時間、FOV、Name，以及你用 setDefinition 加的任何鍵值。',1],['AdcRasterTime 1e-07','ADC 柵格 100 ns，dwell 必須是它的整數倍。'],['BlockDurationRaster 1e-05','區塊長度柵格 10 µs。BLOCKS 裡的 DUR 就以它為單位。'],['GradientRasterTime 1e-05','梯度柵格 10 µs。'],['RadiofrequencyRasterTime 1e-06','RF 柵格 1 µs。'],['FOV 0.256 0.256 0.003','視野（公尺），Siemens 直譯器用它來定位。'],['Name gre','序列名稱，會顯示在掃描介面。'],['[BLOCKS]','一列一個區塊：編號、長度、各事件 ID（0 = 無）。',1],['# NUM DUR RF  GX  GY  GZ  ADC  EXT','欄位：區塊編號、長度（×10 µs）、RF、三軸梯度、ADC、擴充（標籤）的 ID。'],['   1  317   1   0   0   1   0    0','區塊 1：RF 1 號 + Gz 1 號（選層），3.17 ms。'],['   2  100   0   2   3   4   0    0','區塊 2：gxPre、gyPre、gzReph 同時作用，1 ms。GY 的 ID 會隨每個 TR 改變。'],['   3   80   0   0   0   0   0    0','區塊 3：純延遲 0.8 ms，把回波推到 TE。'],['   4  326   0   5   0   0   1    1','區塊 4：讀出梯度 + ADC，EXT 1 號是 LIN 標籤。'],['   5  254   0   6   7   8   0    0','區塊 5：spoiler 與 Gy 回繞，補足到 TR。'],['[RF]','RF 事件：ID、振幅（Hz）、振幅/相位/時間形狀 ID、延遲（µs）、頻率與相位偏移。',1],['1  145.2 1 2 0 100 0 0','RF 1：振幅 145.2 Hz，形狀 1、2，延遲 100 µs（= rfDeadTime）。'],['[TRAP]','梯形梯度：ID、振幅（Hz/m）、上升、平台、下降、延遲（µs）。',1],['1  444444 70 3000 70 30','Gz 1：選層梯度，平台 3000 µs 等於 RF 長度。'],['5  156250 30 3200 30 0','Gx 5：讀出梯度，平台 3.2 ms 等於讀出時間。'],['[ADC]','ADC：ID、點數、dwell（ns）、延遲（µs）、頻率與相位偏移。',1],['1  128 25000 30 0 0','ADC 1：128 點、dwell 25 µs，延遲 30 µs 對齊讀出梯度平台起點。'],['[SHAPES]','壓縮過的波形數據（RF 振幅、相位等）。',1],['[SIGNATURE]','MD5 簽章。檔案被手改後簽章不符，直譯器會察覺。',1]];
+const SEQ=[['# Pulseq sequence file','註解行。檔頭由 seq.write 自動產生，包含工具版本。'],['[VERSION]','格式版本區段。直譯器會先讀它，版本不相容就拒絕執行。',1],['major 1','主版本號。'],['minor 5','次版本號：1.5.x 的檔案需要 1.5.x 的直譯器。'],['revision 1','修訂號。Pulseq MATLAB 1.5.1 起寫出 1.5.1；PyPulseq 1.5.0 寫出 1.5.0。'],['[DEFINITIONS]','全域設定：柵格時間、FOV、Name，以及你用 setDefinition 加的任何鍵值。',1],['AdcRasterTime 1e-07','ADC 柵格 100 ns，dwell 必須是它的整數倍。'],['BlockDurationRaster 1e-05','區塊長度柵格 10 µs。BLOCKS 裡的 DUR 就以它為單位。'],['GradientRasterTime 1e-05','梯度柵格 10 µs。'],['RadiofrequencyRasterTime 1e-06','RF 柵格 1 µs。'],['FOV 0.256 0.256 0.003','視野（公尺），Siemens 直譯器用它來定位。'],['Name gre','序列名稱，會顯示在掃描介面。'],['[BLOCKS]','一列一個區塊：編號、長度、各事件 ID（0 = 無）。',1],['# NUM DUR RF  GX  GY  GZ  ADC  EXT','欄位：區塊編號、長度（×10 µs）、RF、三軸梯度、ADC、擴充（標籤）的 ID。'],['   1  317   1   0   0   1   0    0','區塊 1：RF 1 號 + Gz 1 號（選層），3.17 ms。'],['   2  100   0   2   3   4   0    0','區塊 2：gxPre、gyPre、gzReph 同時作用，1 ms。GY 的 ID 會隨每個 TR 改變。'],['   3   81   0   0   0   0   0    0','區塊 3：純延遲 0.81 ms，把回波推到 TE（向上取整到 10 µs 柵格）。'],['   4  326   0   5   0   0   1    1','區塊 4：讀出梯度 + ADC，EXT 1 號是 LIN 標籤。'],['   5  376   0   6   7   8   0    0','區塊 5：spoiler 與 Gy 回繞，補足到 TR。'],['[RF]','RF 事件（1.5 版格式）：ID、振幅（Hz）、振幅／相位／時間形狀 ID、脈衝中心（µs）、延遲（µs）、freqPPM、phasePPM、頻率偏移、相位偏移、用途。',1],['1  37.2185 1 2 0 1500 100 0 0 0 0 e','RF 1：振幅 37.2 Hz（翻轉角 10°），形狀 1、2，中心在 1500 µs，延遲 100 µs（= rfDeadTime）。最後的 e 代表激發；r 重聚相、i 反轉、s 飽和、u 未指定。'],['[TRAP]','梯形梯度：ID、振幅（Hz/m）、上升、平台、下降、延遲（µs）。',1],['1  444444 70 3000 70 30','Gz 1：選層梯度，平台 3000 µs 等於 RF 長度。'],['5  156250 30 3200 30 0','Gx 5：讀出梯度，平台 3.2 ms 等於讀出時間。'],['[ADC]','ADC（1.5 版格式）：ID、點數、dwell（ns）、延遲（µs）、freqPPM、phasePPM、頻率偏移、相位偏移、相位形狀 ID。',1],['1  128 25000 30 0 0 0 0 0','ADC 1：128 點、dwell 25 µs，延遲 30 µs 對齊讀出梯度平台起點。'],['[SHAPES]','壓縮過的波形數據（RF 振幅、相位等）。',1],['[SIGNATURE]','MD5 簽章。檔案被手改後簽章不符，直譯器會察覺。',1]];
 $('#seqlines').innerHTML=SEQ.map((s,i)=>`<span class="ln${s[2]?' k':''}" tabindex="0" role="button" data-i="${i}">${esc(s[0])}</span>`).join('');
 const pick=i=>{document.querySelectorAll('.ln').forEach(n=>n.classList.toggle('sel',+n.dataset.i===i));$('#seqexp').innerHTML=`<code>${esc(SEQ[i][0].trim())}</code><p style="margin-top:8px">${esc(SEQ[i][1])}</p>`};
 $('#seqlines').addEventListener('click',e=>{const n=e.target.closest('.ln');if(n)pick(+n.dataset.i)});
@@ -1021,7 +1021,7 @@ $('#seqlines').addEventListener('keydown',e=>{const n=e.target.closest('.ln');if
 pick(15);
 
 // errors
-const ERR=[['checkTiming 報 not aligned to raster','時間不是柵格（10 µs）的整數倍','ceil(t/sys.gradRasterTime)*sys.gradRasterTime 對齊'],['makeDelay 報錯或延遲為負','TE/TR 太短，事件塞不下','加長 TE/TR、縮短讀出、提高 slew 或縮短脈衝'],['dead time 或 ringdown 不足','RF/ADC 前後空白不夠','事件加 delay，或用 calcDuration 自動計入'],['區塊邊界梯度不連續','任意波形結尾不為零，下一區塊沒接上','用 makeExtendedTrapezoid 讓頭尾值一致'],['影像偏移或模糊','預置梯度面積算錯；ADC 沒對到平台','畫 k-space 檢查；ADC 的 Delay = gx.riseTime'],['影像有條紋或鬼影','RF spoiling 時沒同步轉 ADC 相位','adc.phaseOffset 跟 rf.phaseOffset 一起更新'],['層位置不對','頻率偏移正負號或單位錯','freqOffset = gz.amplitude × 位置（Hz/m × m）'],['機器拒絕執行','格式版本不相容；SAR 或梯度超限','對齊工具與直譯器版本；降低翻轉角或加長 TR'],['PNS 過高','slew 太大或梯度切換太頻繁','降低 MaxSlew、加長上升時間']];
+const ERR=[['警告 Unknown or undefined RF pulse intended use','RF 沒有標明用途（1.5.0 起為必填）','makeSincPulse／makeBlockPulse 加上 \'use\', \'excitation\'（或 refocusing、inversion、saturation）'],['checkTiming 報 not aligned to raster','時間不是柵格（10 µs）的整數倍','ceil(t/sys.gradRasterTime)*sys.gradRasterTime 對齊'],['makeDelay 報錯或延遲為負','TE/TR 太短，事件塞不下','加長 TE/TR、縮短讀出、提高 slew 或縮短脈衝'],['dead time 或 ringdown 不足','RF/ADC 前後空白不夠','事件加 delay，或用 calcDuration 自動計入'],['區塊邊界梯度不連續','任意波形結尾不為零，下一區塊沒接上','用 makeExtendedTrapezoid 讓頭尾值一致'],['影像偏移或模糊','預置梯度面積算錯；ADC 沒對到平台','畫 k-space 檢查；ADC 的 Delay = gx.riseTime'],['影像有條紋或鬼影','RF spoiling 時沒同步轉 ADC 相位','adc.phaseOffset 跟 rf.phaseOffset 一起更新'],['層位置不對','頻率偏移正負號或單位錯','freqOffset = gz.amplitude × 位置（Hz/m × m）'],['機器拒絕執行','格式版本不相容；SAR 或梯度超限','對齊工具與直譯器版本；降低翻轉角或加長 TR'],['PNS 過高','slew 太大或梯度切換太頻繁','降低 MaxSlew、加長上升時間']];
 const drawErr=()=>{const q=$('#errq').value.trim().toLowerCase();const rows=ERR.filter(r=>!q||r.join(' ').toLowerCase().includes(q));$('#errs').innerHTML=rows.map(r=>'<tr>'+r.map(c=>`<td>${esc(c)}</td>`).join('')+'</tr>').join('');$('#errempty').hidden=rows.length>0};
 $('#errq').addEventListener('input',drawErr);drawErr();
 
@@ -1222,7 +1222,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('.term');if(b){co
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closePop()});
 
 // resource update check (works on GitHub Pages; blocked where cross-site fetch is not allowed)
-const BASE='2026-11-27';
+const BASE='2026-12-31';
 const SRC=[
  {name:'Pulseq 網站與最新消息',url:'https://pulseq.github.io/news.html',api:'https://api.github.com/repos/pulseq/pulseq.github.io/commits?per_page=1',base:'2026-10-22T19:35:30Z',get:j=>({date:j[0].commit.committer.date,label:j[0].commit.message.split('\n')[0]})},
  {name:'Pulseq MATLAB 原始碼',url:'https://github.com/pulseq/pulseq',api:'https://api.github.com/repos/pulseq/pulseq/commits?per_page=1',base:'2026-10-22T19:34:20Z',get:j=>({date:j[0].commit.committer.date,label:j[0].commit.message.split('\n')[0]})},
