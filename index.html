@@ -214,7 +214,7 @@ footer .flogo{flex:none;width:40px;height:40px}
   <h1>Pulseq 互動手冊</h1>
   <p class="by"><span style="margin-right:12px">製作者：JH CHIU x Claude.ai opus 5.5</span><span class="vbadge" id="viewsTop" hidden><span id="viewLabelTop">瀏覽人次</span> <b id="viewCountTop">…</b></span></p>
   <p>從一個可以動手調的 2D GRE 序列開始：改參數，看時序圖、k-space 與程式碼一起變。下方再依章節學完安裝、核心概念、驗證、上機與重建。</p>
-  <p class="hero-cta"><a href="#lab">開始玩 GRE 實驗室</a><a href="#intro" class="ghost">從第一章讀起</a></p>
+  <p class="hero-cta"><a href="#lab">開始玩 GRE 實驗室</a><a href="#intro" class="ghost">從第一章讀起</a><a href="https://cxrfile39-cell.github.io/mri-board/" class="ghost">先學 MRI 原理</a></p>
   </div>
   <svg class="hero-art" viewBox="0 0 560 380" role="img" aria-label="MRI 掃描儀與脈衝序列波形插圖">
    <defs>
@@ -288,7 +288,7 @@ footer .flogo{flex:none;width:40px;height:40px}
    <h3 style="margin-top:0">k-space 軌跡</h3>
    <div class="kbar" role="group" aria-label="k-space 縮放"><button type="button" id="kin" aria-label="放大">＋</button><button type="button" id="kout2" aria-label="縮小">－</button><button type="button" id="kall">看完整路徑</button><button type="button" id="kreset">重設</button><span class="mono note" id="kzoom">×1.0</span></div>
    <div class="fig ks"><svg id="kssvg" role="img" tabindex="0" aria-label="目前 TR 的 k-space 軌跡，可用滾輪或雙指縮放、拖曳平移、＋－鍵縮放、方向鍵平移、0 重設"></svg></div>
-   <p class="note">滾輪或雙指縮放，拖曳平移，雙擊重設；放大後會顯示每一個 ADC 取樣點。時序圖各梯度軸分別縮放，方便看形狀；實際振幅請看「最大梯度」。斜線是預置梯度（Gx 與 Gy 同時作用），紅色實線是讀出，點是 ADC 取樣，最後的箭頭是 spoiler 把磁化推離。</p>
+   <p class="note">滾輪或雙指縮放，拖曳平移，雙擊重設；放大後會顯示每一個 ADC 取樣點。時序圖各梯度軸分別縮放，方便看形狀；實際振幅請看「最大梯度」。斜線是預置梯度（Gx 與 Gy 同時作用），紅色實線是讀出，點是 ADC 取樣，最後的箭頭是 spoiler 把磁化推離。還不熟悉的話，先到<a href="https://cxrfile39-cell.github.io/mri-board/#kspace">k 空間互動章節</a>看中央與外圍各管什麼。</p>
   </div>
   <div>
    <h3 style="margin-top:0">對應的程式碼（隨參數更新）</h3>
@@ -327,7 +327,7 @@ footer .flogo{flex:none;width:40px;height:40px}
    <li>看懂 <code>.seq</code> 檔；取得直譯器後能在掃描儀執行，並從原始資料重建影像</li>
    <li>把序列以 <code>.seq</code> 檔分享，讓別人重現你的實驗</li>
   </ul>
-  <p class="note">本手冊是入門：學完約是「能獨立做出並驗證基本序列」的程度。開發新技術還需要更深的 MR 物理、RF 脈衝設計與重建知識。</p>
+  <p class="note">本手冊是入門：學完約是「能獨立做出並驗證基本序列」的程度。開發新技術還需要更深的 MR 物理、RF 脈衝設計與重建知識。物理基礎可以從姊妹站<a href="https://cxrfile39-cell.github.io/mri-board/">MRI 原理互動教室</a>開始。</p>
  </div>
  <div>
   <h2>需要的軟體與設備</h2>
@@ -402,7 +402,7 @@ footer .flogo{flex:none;width:40px;height:40px}
  <h2>第二個影像序列：自旋回波（SE）</h2>
  <div class="cols">
   <div>
-   <p>自旋回波在 90° 激發後隔 TE/2 打一個 180° 重聚相脈衝，再過 TE/2 自旋重新聚相形成回波。它能抵消磁場不均勻造成的失相，得到 T2 加權而非 T2* 加權的訊號。和 GRE 相比，要多注意三件事：</p>
+   <p>自旋回波在 90° 激發後隔 TE/2 打一個 180° 重聚相脈衝，再過 TE/2 自旋重新聚相形成回波。它能抵消磁場不均勻造成的失相，得到 T2 加權而非 T2* 加權的訊號。回聚的過程可以在<a href="https://cxrfile39-cell.github.io/mri-board/#echo">自旋回波動畫</a>裡逐步看。和 GRE 相比，要多注意三件事：</p>
    <ul>
     <li><b>兩段延遲都要算：</b>90° 中心到 180° 中心、180° 中心到回波中心，都必須剛好是 TE/2。</li>
     <li><b>180° 會把 k-space 位置翻到對面：</b>所以放在 180° 之前的讀出預置梯度面積要取「正」的一半，而不是 GRE 的負一半。</li>
@@ -535,6 +535,7 @@ footer .flogo{flex:none;width:40px;height:40px}
    <button type="button" id="updbtn">重新檢查</button>
   </div>
   <ul>
+   <li><a href="https://cxrfile39-cell.github.io/mri-board/">MRI 原理互動教室</a>：姊妹站，用模擬器學 T1／T2、影像對比、k-space、假影與安全</li>
    <li><a href="https://pulseq.github.io/">Pulseq 官方網站</a>：文件、範例、規格書</li>
    <li><a href="https://pulseq.github.io/news.html">Pulseq 最新消息</a>：直譯器發布、課程、使用者聚會</li>
    <li><a href="https://github.com/pulseq/pulseq">Pulseq MATLAB 原始碼</a>：matlab/demoSeq/ 是最好的教材</li>
@@ -546,7 +547,7 @@ footer .flogo{flex:none;width:40px;height:40px}
 </main>
 <button id="totop" type="button" aria-label="回到頂端"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg></button>
 <div id="pop" class="pop" role="dialog" aria-label="名詞定義" hidden></div>
-<footer class="band"><div class="wrap"><svg class="flogo" viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="3" width="34" height="30" rx="9" fill="#d3e0ed"/><circle cx="20" cy="18" r="9" fill="#0b3a66"/><path d="M14 18c1.5 0 2-3 3-3s1.5 6 3 6 1.5-9 3-9" fill="none" stroke="#ff8fa3" stroke-width="1.6" stroke-linecap="round"/><path d="M8 33h24l2 4H6z" fill="#9fb7cf"/></svg><div>製作者：JH CHIU x Claude.ai opus 5.5。<span id="views" hidden><span id="viewLabel">本頁瀏覽人次</span> <b id="viewCount">…</b>。</span>版本資訊以 2026 年 11 月為準。系統限制數值為 Siemens 機型的典型值，請向你的機器管理者確認實際規格。</div></div></footer>
+<footer class="band"><div class="wrap"><svg class="flogo" viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="3" width="34" height="30" rx="9" fill="#d3e0ed"/><circle cx="20" cy="18" r="9" fill="#0b3a66"/><path d="M14 18c1.5 0 2-3 3-3s1.5 6 3 6 1.5-9 3-9" fill="none" stroke="#ff8fa3" stroke-width="1.6" stroke-linecap="round"/><path d="M8 33h24l2 4H6z" fill="#9fb7cf"/></svg><div>姊妹站：<a href="https://cxrfile39-cell.github.io/mri-board/" style="color:inherit">MRI 原理互動教室</a>。製作者：JH CHIU x Claude.ai opus 5.5。<span id="views" hidden><span id="viewLabel">本頁瀏覽人次</span> <b id="viewCount">…</b>。</span>版本資訊以 2026 年 11 月為準。系統限制數值為 Siemens 機型的典型值，請向你的機器管理者確認實際規格。</div></div></footer>
 
 <script>
 {
